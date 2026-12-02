@@ -111,15 +111,43 @@ nav .pill{min-height:38px;padding:0 16px;font-size:13px}
 .tile span{display:block;font-size:13px;margin-top:10px;color:var(--mut)}
 .tile b{color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
-/* social arc */
-.soc{position:relative;overflow:hidden;background:linear-gradient(rgb(0 0 0/.55),rgb(0 0 0/.55)),url(tex/t9.jpg) center/cover}
+/* social: carousels */
+.soc{position:relative;overflow:hidden;background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.6)),url(tex/t9.jpg) center/cover}
 .soc .head p{color:#e8e6ee}
-.arc{display:flex;align-items:flex-start;gap:clamp(14px,2vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;padding:40px max(40vw,20px) 70px;scrollbar-width:none}
-.arc::-webkit-scrollbar{display:none}
-.post{flex:none;width:clamp(200px,22vw,290px);scroll-snap-align:center;border-radius:12px;overflow:hidden;box-shadow:0 24px 50px rgb(0 0 0/.5);transition:transform .25s ease-out;will-change:transform;background:#111}
-.post img{width:100%;height:auto}
-.post figcaption{font-size:12px;padding:8px 12px;background:#fff;color:#111}
-.ctr{display:flex;gap:10px;justify-content:center}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px}
+.ig{background:#fff;color:#111;border-radius:14px;overflow:hidden;box-shadow:0 24px 50px rgb(0 0 0/.45)}
+.ig header{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:13px}
+.ig header i{width:30px;height:30px;border-radius:50%;background:var(--c,#222);flex:none}
+.ig header b{font-weight:600}.ig header small{display:block;color:#777;font-size:11px}
+.ig .tr{position:relative;background:#f2f2f2}
+.ig .sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
+.ig .sl::-webkit-scrollbar{display:none}
+.ig .sl img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;cursor:zoom-in}
+.ig .nv{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgb(255 255 255/.92);color:#111;font-size:18px;cursor:pointer;box-shadow:0 2px 10px rgb(0 0 0/.25);display:grid;place-items:center}
+.ig .nv.p{left:8px}.ig .nv.n{right:8px}.ig .nv[hidden]{display:none}
+.ig .ct{position:absolute;top:10px;right:10px;background:rgb(0 0 0/.65);color:#fff;font-size:12px;padding:3px 9px;border-radius:99px}
+.ig .dots{display:flex;justify-content:center;gap:5px;padding:10px 0 4px}
+.ig .dots span{width:6px;height:6px;border-radius:50%;background:#ccc}.ig .dots span.on{background:#3b82f6}
+.ig footer{display:block;margin:0;border:0;padding:4px 14px 16px;font-size:13px;line-height:1.45;color:#333}
+.ig footer b{color:#111;font-weight:600;margin-right:4px}
+/* cedenar */
+.cdn{background:#0b1b33;position:relative;overflow:hidden}
+.cdn::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:#0070c7;opacity:.18;right:-300px;top:-380px}
+.cdn .head p{color:#c9d6ea}
+.cgrid{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;align-items:start}
+.cgrid figure{margin:0;grid-column:span 2;cursor:zoom-in}
+.cgrid figure.sq{grid-column:span 2}
+.cgrid img{width:100%;height:auto;border-radius:10px;box-shadow:0 20px 50px rgb(0 0 0/.45);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cgrid figure:hover img{transform:translateY(-6px)}
+.cgrid figcaption{font-size:13px;color:#c9d6ea;margin-top:10px}
+.cgrid figcaption b{color:#fff;display:block;font-weight:500}
+.clinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr 1fr}.cgrid figure,.cgrid figure.sq{grid-column:span 1}}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:70;background:rgb(0 0 0/.92);display:none;place-items:center;padding:24px}
+.lb.on{display:grid}
+.lb img{max-width:min(100%,1400px);max-height:88vh;width:auto;height:auto;border-radius:8px}
+.lb button{position:absolute;top:16px;right:16px}
 /* logos */
 .lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .lg .b{aspect-ratio:16/10!important}
@@ -188,7 +216,7 @@ footer .logo{height:34px;width:auto;color:#fff}
 .vtop dt{color:var(--mut);font-size:12px;font-weight:400}.vtop dd{margin:2px 0 0}
 .slides{display:grid;gap:clamp(10px,1.4vw,18px)}
 .slides{grid-template-columns:repeat(2,minmax(0,1fr))}
-.slides img{grid-column:1/-1;width:100%;height:auto;border-radius:8px;background:var(--bg2)}
+.slides img{grid-column:1/-1;width:100%;height:auto;border-radius:8px;background:var(--bg2);justify-self:center}
 .slides img.sq{grid-column:auto}
 .next{margin-top:48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:860px){.ab,.vtop,.cg{grid-template-columns:1fr}.vtop dl{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}}
@@ -218,7 +246,7 @@ footer .logo{height:34px;width:auto;color:#fff}
   <button class="skip" id="skip" type="button">Saltar intro</button>
 </div>
 
-<nav id="nav" aria-label="Principal"><a class="home" href="#top" aria-label="Inicio"><svg class="logo" viewBox="0 0 1640 700"><use href="#lg-g"/><use href="#lg-r"/></svg></a><div class="lk"><a href="#casos">Casos</a><a href="#logos">Logos</a><a href="#servicios">Servicios</a><a href="#perfil">Perfil</a></div><a class="pill solid" href="#contacto">Hablemos</a></nav>
+<nav id="nav" aria-label="Principal"><a class="home" href="#top" aria-label="Inicio"><svg class="logo" viewBox="0 0 1640 700"><use href="#lg-g"/><use href="#lg-r"/></svg></a><div class="lk"><a href="#casos">Casos</a><a href="#cedenar">CEDENAR</a><a href="#logos">Logos</a><a href="#servicios">Servicios</a><a href="#perfil">Perfil</a></div><a class="pill solid" href="#contacto">Hablemos</a></nav>
 
 <section class="space" id="top" aria-label="Presentación">
   <div class="stage">
@@ -244,15 +272,20 @@ footer .logo{height:34px;width:auto;color:#fff}
   <div class="wrap chips" id="chips"></div>
 </section>
 
+<section class="band cdn" id="cedenar" aria-labelledby="cdt">
+  <div class="wrap head" style="position:relative"><h2 id="cdt">CEDENAR</h2><p>Comunicación para la empresa de energía de Nariño: servicio al usuario, jornadas en territorio, fechas que nos identifican y comunicación interna.</p></div>
+  <div class="wrap cgrid" id="cgrid"></div>
+  <div class="wrap clinks" style="position:relative"><button class="pill" type="button" data-id="cedenar-70">Caso: CEDENAR 70 años →</button><button class="pill" type="button" data-id="foro">Caso: II Foro de Transición Energética Justa →</button></div>
+</section>
+
 <section class="band" id="logos" aria-labelledby="lt" style="padding-top:0">
   <div class="wrap head"><h2 id="lt">Logos</h2><p>Marcas que he creado o fortalecido.</p></div>
   <div class="wrap lgrid" id="lgrid"></div>
 </section>
 
 <section class="band soc" aria-labelledby="sct">
-  <div class="wrap head"><h2 id="sct">Redes sociales</h2><p>Posts, carruseles e historias para salud, energía y finanzas: contenido cercano, con personas reales y una línea gráfica reconocible. Desliza para recorrerlas.</p></div>
-  <div class="arc" id="arc" tabindex="0" aria-label="Publicaciones para redes"></div>
-  <div class="ctr"><button class="pill" type="button" id="ap">← Anterior</button><button class="pill" type="button" id="an">Siguiente →</button></div>
+  <div class="wrap head"><h2 id="sct">Redes sociales</h2><p>Carruseles y posts tal como se publicaron, en orden. Desliza cada carrusel o usa las flechas; toca una imagen para verla en grande.</p></div>
+  <div class="wrap feed" id="feed"></div>
 </section>
 
 <section class="band svc" id="servicios" aria-labelledby="st">
@@ -311,6 +344,8 @@ footer .logo{height:34px;width:auto;color:#fff}
   </div>
   <div class="wrap"><footer><svg class="logo" viewBox="0 0 1640 700" aria-label="Grisales"><use href="#lg-g"/><use href="#lg-r"/></svg><span>Dirección creativa y diseño gráfico · © 2026</span></footer></div>
 </section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><img id="lbi" alt=""><button class="pill solid" id="lbx" type="button">Cerrar</button></div>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vt">
   <div class="vbar"><b id="vb"></b><div><button class="pill hide" id="vp" type="button">← Anterior</button><button class="pill" id="vn" type="button">Siguiente →</button><button class="pill solid" id="vx" type="button">Cerrar</button></div></div>
@@ -384,12 +419,13 @@ $('skip').addEventListener('click',start);
 setTimeout(start,RM?0:4500);
 
 /* tunnel */
-const F=[['cedenar-70','cover'],['foro','06'],['loopay','08'],['circuito-6','03'],['bancoldex','05'],['cedenar-70','04'],['foro','cover'],['loopay','cover'],['circuito-6','09'],['bancoldex','cover'],['cedenar-70','12'],['foro','13'],['loopay','11'],['circuito-6','cover'],['bancoldex','07'],['cedenar-70','07'],['foro','03'],['loopay','04'],['vallejo','cover'],['moobuz','cover'],['hospital','cover'],['hospital','02'],['cooltra','cover'],['icn','cover'],['cooltra','09'],['icn','05'],['vallejo','05'],['moobuz','05']];
+const F=[['cedenar-70','cover'],['foro','06'],['loopay','08'],['circuito-6','03'],['bancoldex','05'],['cedenar-70','04'],['foro','cover'],['loopay','cover'],['circuito-6','09'],['bancoldex','cover'],['cedenar-70','12'],['foro','13'],['loopay','11'],['circuito-6','cover'],['bancoldex','07'],['cedenar-70','07'],['foro','03'],['loopay','04'],['vallejo','cover'],['moobuz','cover'],['hospital','cover'],['hospital','02'],['cdn','narino'],['cdn','factura'],['cooltra','cover'],['icn','cover'],['cooltra','09'],['icn','05'],['vallejo','05'],['moobuz','05']];
 const W=$('world'),N=F.length,DEPTH=3600;
 const fl=F.map(([id,s],i)=>{
   const a=i*2.399+.6,r=0.48+((i*37)%10)/24;
-  const el=document.createElement('button');el.className='fl';el.type='button';el.dataset.id=id;el.setAttribute('aria-label','Abrir caso '+T[id].t);
-  const sq=(id==='vallejo'&&s!=='cover'&&+s>3),w=s==='cover'?260:sq?200:300;el.style.setProperty('--w',w);el.style.setProperty('--h',Math.round(s==='cover'?w*1264/1616:sq?w:id==='moobuz'?w*2/3:w*9/16));
+  const el=document.createElement('button');el.className='fl';el.type='button';
+  if(id==='cdn'){el.setAttribute('aria-label','Ver diseños para CEDENAR');el.addEventListener('click',()=>document.getElementById('cedenar').scrollIntoView({behavior:'smooth'}))}else{el.dataset.id=id;el.setAttribute('aria-label','Abrir caso '+T[id].t)}
+  const sq=(id==='vallejo'&&s!=='cover'&&+s>3)||(id==='cdn'&&s!=='narino'),w=s==='cover'?260:sq?220:id==='cdn'?200:300;el.style.setProperty('--w',w);el.style.setProperty('--h',Math.round(s==='cover'?w*1264/1616:sq?w:id==='cdn'?w*4/3:id==='moobuz'?w*2/3:w*9/16));
   el.innerHTML=`<img src="img/${id}-${s}.jpg" alt="" decoding="async">`;W.appendChild(el);
   return {el,x:Math.cos(a)*r,y:Math.sin(a)*r*.75,z:-420-(i/(N-1))*DEPTH}});
 const space=document.querySelector('.space');
@@ -441,16 +477,38 @@ $('hang').innerHTML=S.map(([h,p],i)=>`<div class="card" style="--m:${[46,70,82,7
 const LG=[['own','Grisales','Marca personal','#000'],['logos/vallejo.png','Vallejo Hermanos','Ingeniería eléctrica','#004c84'],['logos/moobuz.png','Moobuz','Ropa infantil','#1f3253'],['logos/c70.png','CEDENAR 70 años','Logo conmemorativo','#fff'],['logos/cuidador.png','Cuidado al Cuidador','Escuela de cuidadores · ICN','#fff'],['logos/foro.png','II Foro Transición Energética Justa','Identidad de evento','#f3efe3']];
 $('lgrid').innerHTML=LG.map(([src,n,c,b])=>`<figure class="lg"><div class="b" style="--b:${b};${b==='#000'?'border:1px solid #2a2a2c':''}">${src==='own'?'<svg viewBox="0 0 1640 700" aria-label="Logo Grisales" style="color:#fff"><use href="#lg-g"/><use href="#lg-r"/></svg>':`<img src="${src}" alt="Logo ${n}" loading="lazy">`}</div><figcaption><b>${n}</b>${c}</figcaption></figure>`).join('');
 
-/* social arc */
-const SC=[['icnsoc-esperanza','ICN'],['icnsoc-abc','ICN'],['icnsoc-martes','ICN'],['icnsoc-vacante','ICN'],['vh-claudia','Vallejo Hermanos'],['hsp-donante-post','Hospital San Pedro'],['vh-renovables','Vallejo Hermanos'],['vh-story','Vallejo Hermanos'],['hsp-bacteriologo','Hospital San Pedro'],['vh-beneficios','Vallejo Hermanos'],['hsp-mujer','Hospital San Pedro'],['vh-vacante','Vallejo Hermanos'],['hsp-historiador','Hospital San Pedro'],['social-01','Vallejo Hermanos'],['social-08','Bancoldex'],['social-02','Vallejo Hermanos'],['social-09','Bancoldex'],['social-03','Vallejo Hermanos'],['social-10','Bancoldex'],['social-05','Vallejo Hermanos'],['social-11','Bancoldex'],['social-06','Vallejo Hermanos'],['social-12','Bancoldex'],['social-07','Vallejo Hermanos'],['social-04','Vallejo Hermanos']];
-const arc=$('arc');arc.innerHTML=SC.map(([f,b])=>`<figure class="post"><img src="img/${f}.jpg" alt="Publicación para ${b}" loading="lazy"><figcaption>${b}</figcaption></figure>`).join('');
-const posts=[...arc.children];
-const bend=()=>{const c=arc.scrollLeft+arc.clientWidth/2;for(const p of posts){const m=p.offsetLeft+p.offsetWidth/2,d=(m-c)/arc.clientWidth;p.style.transform=RM?'':`translateY(${Math.abs(d)*d*0+d*d*160}px) rotate(${d*14}deg)`}};
-arc.addEventListener('scroll',()=>requestAnimationFrame(bend),{passive:true});addEventListener('resize',bend);
-const stepArc=k=>arc.scrollBy({left:k*(posts[0].offsetWidth+20),behavior:'smooth'});
-$('ap').addEventListener('click',()=>stepArc(-1));$('an').addEventListener('click',()=>stepArc(1));
-arc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();stepArc(1)}if(e.key==='ArrowLeft'){e.preventDefault();stepArc(-1)}});
-requestAnimationFrame(()=>{arc.scrollLeft=(arc.scrollWidth-arc.clientWidth)/2;bend()});
+/* lightbox */
+const LB=$('lb');
+const zoom=src=>{$('lbi').src=src;LB.classList.add('on')};
+$('lbx').addEventListener('click',()=>LB.classList.remove('on'));
+LB.addEventListener('click',e=>{if(e.target===LB)LB.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')LB.classList.remove('on')});
+
+/* CEDENAR grid */
+const CG=[['cdn-narino','122 años de Nariño','Conmemoración'],['cdn-ruta','La Ruta de la Buena Energía','Jornada de atención a usuarios'],['cdn-capacitacion','Jornada de capacitación','Comunicación interna'],['cdn-factura','Conoce tu factura','Servicio al usuario'],['cdn-canales','Canales de atención','Servicio al usuario'],['cdn-pago','Pago de tu factura a un clic','Servicio al usuario']];
+$('cgrid').innerHTML=CG.map(([f,t,c])=>`<figure data-z="img/${f}.jpg"><img src="img/${f}.jpg" alt="${t}, pieza para CEDENAR" loading="lazy"><figcaption><b>${t}</b>${c}</figcaption></figure>`).join('');
+$('cgrid').addEventListener('click',e=>{const f=e.target.closest('figure');if(f)zoom(f.dataset.z)});
+
+/* social carousels */
+const FEED=[
+ {b:'CEDENAR',c:'#0070c7',k:'Carrusel · Día de la Tierra',t:'Biodiversidad y cambio climático en cifras, para el 22 de abril.',s:['cdn-tierra-1','cdn-tierra-2','cdn-tierra-3','cdn-tierra-4','cdn-tierra-5']},
+ {b:'CEDENAR',c:'#0070c7',k:'Posts · Servicio al usuario',t:'Factura, canales de atención y pago en línea.',s:['cdn-factura','cdn-canales','cdn-pago']},
+ {b:'Vallejo Hermanos',c:'#004c84',k:'Carrusel · Movilidad eléctrica',t:'3 beneficios de la movilidad eléctrica.',s:['vallejo-04','vallejo-05','vallejo-06','vallejo-07']},
+ {b:'Vallejo Hermanos',c:'#004c84',k:'Carrusel · Transición energética',t:'Para nuestros líderes, la transición energética es…',s:['vallejo-08','vallejo-09','vallejo-10']},
+ {b:'Vallejo Hermanos',c:'#004c84',k:'Posts',t:'Testimonios, energía solar y vacantes con Otto.',s:['vh-claudia','vh-renovables','vh-beneficios','vh-vacante','vh-story']},
+ {b:'Bancoldex',c:'#1f2a6b',r:'4/5',k:'Posts · Ciclo de webinars',t:'Una pieza por tema, cada una con su color.',s:['social-08','social-09','social-10','social-11','social-12']},
+ {b:'Hospital San Pedro',c:'#9b1239',k:'Posts',t:'Donación de sangre y fechas especiales.',s:['hsp-donante-post','hsp-mujer','hsp-bacteriologo','hsp-historiador']},
+ {b:'ICN',c:'#163f8c',r:'4/5',k:'Posts',t:'Semana de la Esperanza, cáncer de mama y convocatorias.',s:['icnsoc-esperanza','icnsoc-martes','icnsoc-abc','icnsoc-vacante']}];
+$('feed').innerHTML=FEED.map((p,i)=>`<article class="ig" style="--c:${p.c}"><header><i></i><div><b>${p.b}</b><small>${p.k}</small></div></header><div class="tr" style="aspect-ratio:${p.r||'1'}"><div class="sl" data-i="${i}">${p.s.map((f,k)=>`<img src="img/${f}.jpg" alt="${p.b}, ${p.k}, imagen ${k+1} de ${p.s.length}" loading="lazy">`).join('')}</div>${p.s.length>1?`<span class="ct">1/${p.s.length}</span><button class="nv p" type="button" aria-label="Anterior" hidden>‹</button><button class="nv n" type="button" aria-label="Siguiente">›</button>`:''}</div>${p.s.length>1?`<div class="dots">${p.s.map((_,k)=>`<span class="${k?'':'on'}"></span>`).join('')}</div>`:''}<footer><b>${p.b}</b> ${p.t}</footer></article>`).join('');
+document.querySelectorAll('.ig').forEach(card=>{
+  const sl=card.querySelector('.sl'),n=sl.children.length,ct=card.querySelector('.ct'),ds=[...card.querySelectorAll('.dots span')],bp=card.querySelector('.nv.p'),bn=card.querySelector('.nv.n');
+  const idx=()=>Math.round(sl.scrollLeft/sl.clientWidth);
+  const upd=()=>{const k=idx();if(ct)ct.textContent=(k+1)+'/'+n;ds.forEach((d,j)=>d.classList.toggle('on',j===k));if(bp)bp.hidden=k===0;if(bn)bn.hidden=k===n-1};
+  sl.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  const go=d=>sl.scrollTo({left:(idx()+d)*sl.clientWidth,behavior:'smooth'});
+  bp&&bp.addEventListener('click',()=>go(-1));bn&&bn.addEventListener('click',()=>go(1));
+  sl.addEventListener('click',e=>{if(e.target.tagName==='IMG')zoom(e.target.src)});
+});
 
 /* viewer */
 const V=$('viewer');let cur=-1,last=null;
@@ -460,6 +518,7 @@ const show=id=>{const i=C.findIndex(c=>c.id===id);if(i<0)return;cur=i;const c=C[
  $('vm').innerHTML=c.m.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
  $('vs').innerHTML=Array.from({length:c.n},(_,k)=>{const z=c.sz?c.sz[k]:[16,9];const sq=z[0]===1;return `<img src="img/${c.id}-${pad(k+1)}.jpg" alt="${c.t}, lámina ${k+1} de ${c.n}" width="${z[0]*100}" height="${z[1]*100}" loading="${k<2?'eager':'lazy'}"${sq?' class="sq"':''}>`}).join('');
  $('vn2').textContent=`Siguiente caso: ${nx.t} →`;
+ $('vs').querySelectorAll('img').forEach(im=>{const fit=()=>{if(im.naturalWidth&&im.naturalWidth<1200)im.style.maxWidth=Math.round(im.naturalWidth)+'px'};im.complete?fit():im.addEventListener('load',fit)});
  if(!V.classList.contains('on')){last=document.activeElement;V.classList.add('on');document.body.style.overflow='hidden'}
  V.scrollTop=0;$('vx').focus({preventScroll:true})};
 const go=id=>{if(location.hash==='#'+id)show(id);else location.hash=id};
