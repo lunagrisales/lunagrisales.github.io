@@ -149,7 +149,8 @@ nav .pill{min-height:38px;padding:0 16px;font-size:13px}
 .lb img{max-width:min(100%,1400px);max-height:88vh;width:auto;height:auto;border-radius:8px}
 .lb button{position:absolute;top:16px;right:16px}
 /* logos */
-.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.lgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lg .b{aspect-ratio:16/10!important}
 @media(max-width:700px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lg{margin:0}
@@ -246,12 +247,12 @@ footer .logo{height:34px;width:auto;color:#fff}
   <button class="skip" id="skip" type="button">Saltar intro</button>
 </div>
 
-<nav id="nav" aria-label="Principal"><a class="home" href="#top" aria-label="Inicio"><svg class="logo" viewBox="0 0 1640 700"><use href="#lg-g"/><use href="#lg-r"/></svg></a><div class="lk"><a href="#casos">Casos</a><a href="#cedenar">CEDENAR</a><a href="#logos">Logos</a><a href="#servicios">Servicios</a><a href="#perfil">Perfil</a></div><a class="pill solid" href="#contacto">Hablemos</a></nav>
+<nav id="nav" aria-label="Principal"><a class="home" href="#top" aria-label="Inicio"><svg class="logo" viewBox="0 0 1640 700"><use href="#lg-g"/><use href="#lg-r"/></svg></a><div class="lk"><a href="#casos">Casos</a><a href="#logos">Logos</a><a href="#servicios">Servicios</a><a href="#perfil">Perfil</a></div><a class="pill solid" href="#contacto">Hablemos</a></nav>
 
 <section class="space" id="top" aria-label="Presentación">
   <div class="stage">
     <div class="world" id="world"></div>
-    <div class="htxt"><div><h1 class="type" id="type" aria-live="polite"></h1><p id="sub">Luna Grisales · Diseñadora gráfica y directora de arte</p></div></div>
+    <div class="htxt"><div><h1 class="type" id="type" aria-live="polite"></h1><p id="sub">Luna Grisales · Diseñadora gráfica y directora creativa freelance</p></div></div>
     <div class="cue" id="cue">Desliza<i></i></div>
   </div>
 </section>
@@ -272,11 +273,7 @@ footer .logo{height:34px;width:auto;color:#fff}
   <div class="wrap chips" id="chips"></div>
 </section>
 
-<section class="band cdn" id="cedenar" aria-labelledby="cdt">
-  <div class="wrap head" style="position:relative"><h2 id="cdt">CEDENAR</h2><p>Comunicación para la empresa de energía de Nariño: servicio al usuario, jornadas en territorio, fechas que nos identifican y comunicación interna.</p></div>
-  <div class="wrap cgrid" id="cgrid"></div>
-  <div class="wrap clinks" style="position:relative"><button class="pill" type="button" data-id="cedenar-70">Caso: CEDENAR 70 años →</button><button class="pill" type="button" data-id="foro">Caso: II Foro de Transición Energética Justa →</button></div>
-</section>
+
 
 <section class="band" id="logos" aria-labelledby="lt" style="padding-top:0">
   <div class="wrap head"><h2 id="lt">Logos</h2><p>Marcas que he creado o fortalecido.</p></div>
@@ -303,7 +300,7 @@ footer .logo{height:34px;width:auto;color:#fff}
     <div>
       <p class="lab">Perfil</p>
       <h2 id="pt">Identidad, coherencia y <span class="iri">una historia</span> que contar.</h2>
-      <p>Soy diseñadora gráfica y directora creativa. En CEDENAR dirigí la identidad de eventos como el aniversario de 70 años y el II Foro de Transición Energética Justa; también he trabajado con la Fundación Hospital San Pedro, el Instituto Cancerológico de Nariño y marcas como Loopay, Bancoldex, ADL Drywall, Vallejo Hermanos y Moobuz.</p>
+      <p>Soy diseñadora gráfica y directora creativa independiente. Trabajo por proyecto con empresas, instituciones y marcas: he creado identidades y comunicación para CEDENAR, la Fundación Hospital San Pedro, el Instituto Cancerológico de Nariño, Vallejo Hermanos, Avícola de Nariño y Moobuz, y piezas para Loopay, Bancoldex y ADL Drywall.</p>
       <p>Me interesa que cada pieza tenga una razón: entender el problema, ordenar la marca y contarla con calidez. La inteligencia artificial es para mí una herramienta de apoyo: me ayuda a sistematizar procesos, agilizar cronogramas y crear imágenes de referencia.</p>
     </div>
     <div class="cols">
@@ -325,7 +322,7 @@ footer .logo{height:34px;width:auto;color:#fff}
   <div class="wrap cg">
     <div>
       <h2 id="cn">Toda gran marca empezó con una <span class="iri">conversación</span></h2>
-      <p style="color:var(--mut);max-width:30em;margin:20px 0 24px">Disponible para trabajo remoto, por proyecto o para cambiar de ciudad.</p>
+      <p style="color:var(--mut);max-width:30em;margin:20px 0 24px">Trabajo por proyecto y en remoto, con marcas de cualquier lugar.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px">
         <a class="pill" href="mailto:lunagrisales0525@gmail.com">lunagrisales0525@gmail.com</a>
         <a class="pill" href="https://wa.me/573017676706" target="_blank" rel="noopener">WhatsApp +57 301 767 6706</a>
@@ -359,6 +356,9 @@ footer .logo{height:34px;width:auto;color:#fff}
 <script>
 {
 const C=[
+ {id:'cedenar',n:8,t:'CEDENAR',c:'Identidad visual aplicada',k:'Identidad de marca · Redes sociales y comunicación interna · 2024–2026',h:'Una marca que se reconoce en cada pieza',
+  d:['CEDENAR, la empresa de energía de Nariño, no tenía una identidad visual marcada ni constante: cada pieza se veía distinta y la imagen se había quedado en el tiempo. Diseñé su identidad de marca completa y la llevé a toda la comunicación, de las redes sociales a la comunicación interna.','El logotipo pasó a ser tipográfico, más cercano y fresco. A su alrededor definí reglas claras: azul y amarillo como protagonistas, una tipografía para títulos, otra para textos y una manuscrita para acentos, fotografía de la gente y del territorio, e iconos que explican los trámites paso a paso. Así, una pieza de servicio al usuario, una fecha conmemorativa o una jornada de capacitación se reconocen al instante como CEDENAR.'],
+  m:[['Cliente','CEDENAR · Centrales Eléctricas de Nariño'],['Rol','Dirección creativa, identidad visual y diseño gráfico'],['Alcance','Redes sociales y comunicación interna'],['Años','2024–2026']],sz:[[16,9],[16,9],[3,4],[3,4],[16,9],[16,9],[1,1],[1,1]]},
  {id:'cedenar-70',n:13,t:'CEDENAR 70 años',c:'Identidad de celebración',k:'Identidad de celebración · 2025',h:'Siete décadas conectando región',
   d:['En 2025 CEDENAR cumplió 70 años llevando energía a Nariño. Para celebrarlo diseñé una identidad conmemorativa y la apliqué en todo el ciclo del aniversario: invitaciones a autoridades, el acto central, pantallas, actividades con colaboradores y piezas para redes.','Exploré cuatro rutas para el logo; la elegida funde el 7 y el 0 en una sola ola, que representa la energía en movimiento y la conexión con el territorio. El lema “Conectando Región” guió toda la comunicación.'],
   m:[['Cliente','CEDENAR'],['Rol','Dirección de arte y diseño gráfico'],['Año','2025']]},
@@ -388,8 +388,11 @@ const C=[
   m:[['Proyecto','Proyecto real · Máster en Diseño y Dirección de Arte, ESDESIGN Barcelona'],['Rol','Dirección de arte y diseño de campaña'],['Entregables','Investigación, moodboards, key visual y aplicaciones en exterior']]},
  {id:'bancoldex',n:9,t:'Webinars Bancoldex',c:'Redes sociales',k:'Diseño para redes sociales · 2024',h:'Un ciclo, tres temas, una misma voz visual',
   d:['Bancoldex, el banco de desarrollo empresarial de Colombia, realizó un ciclo de webinars para empresarios sobre economía circular, energías limpias y comunicación efectiva.','Diseñé las piezas de convocatoria con un sistema gráfico que hace reconocible el ciclo y, al mismo tiempo, diferencia cada tema con su propio color.'],
-  m:[['Cliente','Bancoldex'],['Rol','Diseño gráfico · freelance'],['Entregables','Piezas para Instagram, Facebook y LinkedIn']]}
+  m:[['Cliente','Bancoldex'],['Rol','Diseño gráfico'],['Entregables','Piezas para Instagram, Facebook y LinkedIn']]}
 ];
+C.push({id:'avicola',n:7,t:'Avícola de Nariño',c:'Identidad y publicidad',k:'Identidad visual · Personaje · Publicidad · 2020',h:'Una marca 100% nariñense',
+  d:['Para Avícola de Nariño diseñé el logotipo y su personaje: un gallo que camina con sombrero, construido con formas planas y colores cálidos. El arco amarillo y el verde evocan el sol y el campo de la región.','Con esa identidad hice la publicidad de 2020, en plena cuarentena: piezas para redes de domicilios, ofertas, un sorteo y una campaña de apoyo al adulto mayor, además de material para el punto de venta. El rojo, el amarillo y el verde, los círculos y la misma tipografía mantienen todo reconocible.'],
+  m:[['Cliente','Avícola de Nariño'],['Rol','Diseño de identidad visual y publicidad'],['Año','2020']],sz:[[16,9],[16,9],[1,1],[1,1],[1,1],[1,1],[16,9]]});
 const $=id=>document.getElementById(id);
 const pad=i=>String(i).padStart(2,'0');
 const T=Object.fromEntries(C.map(c=>[c.id,c]));
@@ -419,13 +422,13 @@ $('skip').addEventListener('click',start);
 setTimeout(start,RM?0:4500);
 
 /* tunnel */
-const F=[['cedenar-70','cover'],['foro','06'],['loopay','08'],['circuito-6','03'],['bancoldex','05'],['cedenar-70','04'],['foro','cover'],['loopay','cover'],['circuito-6','09'],['bancoldex','cover'],['cedenar-70','12'],['foro','13'],['loopay','11'],['circuito-6','cover'],['bancoldex','07'],['cedenar-70','07'],['foro','03'],['loopay','04'],['vallejo','cover'],['moobuz','cover'],['hospital','cover'],['hospital','02'],['cdn','narino'],['cdn','factura'],['cooltra','cover'],['icn','cover'],['cooltra','09'],['icn','05'],['vallejo','05'],['moobuz','05']];
+const F=[['cedenar-70','cover'],['foro','06'],['loopay','08'],['circuito-6','03'],['bancoldex','05'],['cedenar-70','04'],['foro','cover'],['loopay','cover'],['circuito-6','09'],['bancoldex','cover'],['cedenar-70','12'],['foro','13'],['loopay','11'],['circuito-6','cover'],['bancoldex','07'],['cedenar-70','07'],['foro','03'],['loopay','04'],['vallejo','cover'],['moobuz','cover'],['hospital','cover'],['hospital','02'],['cedenar','cover'],['avicola','cover'],['cedenar','07'],['cooltra','cover'],['icn','cover'],['cooltra','09'],['icn','05'],['vallejo','05'],['moobuz','05']];
 const W=$('world'),N=F.length,DEPTH=3600;
 const fl=F.map(([id,s],i)=>{
   const a=i*2.399+.6,r=0.48+((i*37)%10)/24;
   const el=document.createElement('button');el.className='fl';el.type='button';
   if(id==='cdn'){el.setAttribute('aria-label','Ver diseños para CEDENAR');el.addEventListener('click',()=>document.getElementById('cedenar').scrollIntoView({behavior:'smooth'}))}else{el.dataset.id=id;el.setAttribute('aria-label','Abrir caso '+T[id].t)}
-  const sq=(id==='vallejo'&&s!=='cover'&&+s>3)||(id==='cdn'&&s!=='narino'),w=s==='cover'?260:sq?220:id==='cdn'?200:300;el.style.setProperty('--w',w);el.style.setProperty('--h',Math.round(s==='cover'?w*1264/1616:sq?w:id==='cdn'?w*4/3:id==='moobuz'?w*2/3:w*9/16));
+  const sq=(id==='vallejo'&&s!=='cover'&&+s>3)||(id==='cedenar'&&s==='07')||(id==='avicola'&&s!=='cover'&&+s>=3&&+s<=6),w=s==='cover'?260:sq?220:id==='cdn'?200:300;el.style.setProperty('--w',w);el.style.setProperty('--h',Math.round(s==='cover'?w*1264/1616:sq?w:id==='cdn'?w*4/3:id==='moobuz'?w*2/3:w*9/16));
   el.innerHTML=`<img src="img/${id}-${s}.jpg" alt="" decoding="async">`;W.appendChild(el);
   return {el,x:Math.cos(a)*r,y:Math.sin(a)*r*.75,z:-420-(i/(N-1))*DEPTH}});
 const space=document.querySelector('.space');
@@ -456,7 +459,7 @@ const lit=()=>{const r=mani.getBoundingClientRect();const p=Math.min(1,Math.max(
 addEventListener('scroll',()=>requestAnimationFrame(lit),{passive:true});lit();
 
 /* marquee */
-const R1=C.map(c=>[c.id,'cover']),R2=[['cedenar-70','04'],['cooltra','10'],['icn','01'],['hospital','01'],['moobuz','01'],['foro','06'],['vallejo','01'],['loopay','08'],['moobuz','05'],['circuito-6','03'],['bancoldex','06'],['cedenar-70','12'],['foro','13'],['loopay','10']];
+const R1=C.map(c=>[c.id,'cover']),R2=[['cedenar','08'],['avicola','03'],['cedenar-70','04'],['cooltra','10'],['icn','01'],['hospital','01'],['moobuz','01'],['foro','06'],['vallejo','01'],['loopay','08'],['moobuz','05'],['circuito-6','03'],['bancoldex','06'],['cedenar-70','12'],['foro','13'],['loopay','10']];
 const tile=([id,s])=>`<button class="tile" type="button" data-id="${id}"><div class="im"><img src="img/${id}-${s}.jpg" alt="${T[id].t}" loading="lazy"></div><span><b>${T[id].t}</b> — ${T[id].c}</span></button>`;
 $('r1').innerHTML=[...R1,...R1].map(tile).join('');
 $('r2').innerHTML=[...R2,...R2].map(tile).join('');
@@ -474,7 +477,7 @@ const TX=[4,1,2,9,7,11];
 $('hang').innerHTML=S.map(([h,p],i)=>`<div class="card" style="--m:${[46,70,82,78,64,40][i]}px;--d:${2.6+i*.35}s;--a:${1.6+(i%3)*.7}deg"><div class="in"><div class="tx" style="background-image:url(tex/t${TX[i]}.jpg)"></div><div class="bd"><div><h3>${h}</h3><p>${p}</p></div><small>0${i+1}</small></div></div></div>`).join('');
 
 /* logos */
-const LG=[['own','Grisales','Marca personal','#000'],['logos/vallejo.png','Vallejo Hermanos','Ingeniería eléctrica','#004c84'],['logos/moobuz.png','Moobuz','Ropa infantil','#1f3253'],['logos/c70.png','CEDENAR 70 años','Logo conmemorativo','#fff'],['logos/cuidador.png','Cuidado al Cuidador','Escuela de cuidadores · ICN','#fff'],['logos/foro.png','II Foro Transición Energética Justa','Identidad de evento','#f3efe3']];
+const LG=[['own','Grisales','Marca personal','#000'],['logos/cedenar.png','CEDENAR','Rediseño de identidad','#0070C7'],['logos/vallejo.png','Vallejo Hermanos','Ingeniería eléctrica','#004c84'],['logos/moobuz.png','Moobuz','Ropa infantil','#1f3253'],['logos/c70.png','CEDENAR 70 años','Logo conmemorativo','#fff'],['logos/cuidador.png','Cuidado al Cuidador','Escuela de cuidadores · ICN','#fff'],['logos/foro.png','II Foro Transición Energética Justa','Identidad de evento','#f3efe3'],['logos/avicola.png','Avícola de Nariño','Identidad y personaje','#fff'],['logos/cmce.png','CMCE','Carlos Mario Casanova E.','#000'],['logos/opalo.png','Opalo','Logotipo','#fff']];
 $('lgrid').innerHTML=LG.map(([src,n,c,b])=>`<figure class="lg"><div class="b" style="--b:${b};${b==='#000'?'border:1px solid #2a2a2c':''}">${src==='own'?'<svg viewBox="0 0 1640 700" aria-label="Logo Grisales" style="color:#fff"><use href="#lg-g"/><use href="#lg-r"/></svg>':`<img src="${src}" alt="Logo ${n}" loading="lazy">`}</div><figcaption><b>${n}</b>${c}</figcaption></figure>`).join('');
 
 /* lightbox */
@@ -484,21 +487,17 @@ $('lbx').addEventListener('click',()=>LB.classList.remove('on'));
 LB.addEventListener('click',e=>{if(e.target===LB)LB.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')LB.classList.remove('on')});
 
-/* CEDENAR grid */
-const CG=[['cdn-narino','122 años de Nariño','Conmemoración'],['cdn-ruta','La Ruta de la Buena Energía','Jornada de atención a usuarios'],['cdn-capacitacion','Jornada de capacitación','Comunicación interna'],['cdn-factura','Conoce tu factura','Servicio al usuario'],['cdn-canales','Canales de atención','Servicio al usuario'],['cdn-pago','Pago de tu factura a un clic','Servicio al usuario']];
-$('cgrid').innerHTML=CG.map(([f,t,c])=>`<figure data-z="img/${f}.jpg"><img src="img/${f}.jpg" alt="${t}, pieza para CEDENAR" loading="lazy"><figcaption><b>${t}</b>${c}</figcaption></figure>`).join('');
-$('cgrid').addEventListener('click',e=>{const f=e.target.closest('figure');if(f)zoom(f.dataset.z)});
-
 /* social carousels */
 const FEED=[
- {b:'CEDENAR',c:'#0070c7',k:'Carrusel · Día de la Tierra',t:'Biodiversidad y cambio climático en cifras, para el 22 de abril.',s:['cdn-tierra-1','cdn-tierra-2','cdn-tierra-3','cdn-tierra-4','cdn-tierra-5']},
- {b:'CEDENAR',c:'#0070c7',k:'Posts · Servicio al usuario',t:'Factura, canales de atención y pago en línea.',s:['cdn-factura','cdn-canales','cdn-pago']},
  {b:'Vallejo Hermanos',c:'#004c84',k:'Carrusel · Movilidad eléctrica',t:'3 beneficios de la movilidad eléctrica.',s:['vallejo-04','vallejo-05','vallejo-06','vallejo-07']},
- {b:'Vallejo Hermanos',c:'#004c84',k:'Carrusel · Transición energética',t:'Para nuestros líderes, la transición energética es…',s:['vallejo-08','vallejo-09','vallejo-10']},
- {b:'Vallejo Hermanos',c:'#004c84',k:'Posts',t:'Testimonios, energía solar y vacantes con Otto.',s:['vh-claudia','vh-renovables','vh-beneficios','vh-vacante','vh-story']},
+ {b:'CEDENAR',c:'#0070c7',k:'Carrusel · Día de la Tierra',t:'Biodiversidad y cambio climático en cifras, para el 22 de abril.',s:['cdn-tierra-1','cdn-tierra-2','cdn-tierra-3','cdn-tierra-4','cdn-tierra-5']},
  {b:'Bancoldex',c:'#1f2a6b',r:'4/5',k:'Posts · Ciclo de webinars',t:'Una pieza por tema, cada una con su color.',s:['social-08','social-09','social-10','social-11','social-12']},
+ {b:'ICN',c:'#163f8c',r:'4/5',k:'Posts',t:'Semana de la Esperanza, cáncer de mama y convocatorias.',s:['icnsoc-esperanza','icnsoc-martes','icnsoc-abc','icnsoc-vacante']},
+ {b:'CEDENAR',c:'#0070c7',k:'Posts · Servicio al usuario',t:'Factura, canales de atención y pago en línea.',s:['cdn-factura','cdn-canales','cdn-pago']},
  {b:'Hospital San Pedro',c:'#9b1239',k:'Posts',t:'Donación de sangre y fechas especiales.',s:['hsp-donante-post','hsp-mujer','hsp-bacteriologo','hsp-historiador']},
- {b:'ICN',c:'#163f8c',r:'4/5',k:'Posts',t:'Semana de la Esperanza, cáncer de mama y convocatorias.',s:['icnsoc-esperanza','icnsoc-martes','icnsoc-abc','icnsoc-vacante']}];
+ {b:'Vallejo Hermanos',c:'#004c84',k:'Carrusel · Transición energética',t:'Para nuestros líderes, la transición energética es…',s:['vallejo-08','vallejo-09','vallejo-10']},
+ {b:'Avícola de Nariño',c:'#e30613',k:'Posts · Cuarentena 2020',t:'Domicilios, ofertas, un sorteo y apoyo al adulto mayor.',s:['avicola-03','avicola-04','avicola-05','avicola-06']},
+ {b:'Vallejo Hermanos',c:'#004c84',k:'Posts',t:'Testimonios, energía solar y vacantes con Otto.',s:['vh-claudia','vh-renovables','vh-beneficios','vh-vacante','vh-story']}];
 $('feed').innerHTML=FEED.map((p,i)=>`<article class="ig" style="--c:${p.c}"><header><i></i><div><b>${p.b}</b><small>${p.k}</small></div></header><div class="tr" style="aspect-ratio:${p.r||'1'}"><div class="sl" data-i="${i}">${p.s.map((f,k)=>`<img src="img/${f}.jpg" alt="${p.b}, ${p.k}, imagen ${k+1} de ${p.s.length}" loading="lazy">`).join('')}</div>${p.s.length>1?`<span class="ct">1/${p.s.length}</span><button class="nv p" type="button" aria-label="Anterior" hidden>‹</button><button class="nv n" type="button" aria-label="Siguiente">›</button>`:''}</div>${p.s.length>1?`<div class="dots">${p.s.map((_,k)=>`<span class="${k?'':'on'}"></span>`).join('')}</div>`:''}<footer><b>${p.b}</b> ${p.t}</footer></article>`).join('');
 document.querySelectorAll('.ig').forEach(card=>{
   const sl=card.querySelector('.sl'),n=sl.children.length,ct=card.querySelector('.ct'),ds=[...card.querySelectorAll('.dots span')],bp=card.querySelector('.nv.p'),bn=card.querySelector('.nv.n');
@@ -516,7 +515,7 @@ const show=id=>{const i=C.findIndex(c=>c.id===id);if(i<0)return;cur=i;const c=C[
  $('vb').textContent=c.t;$('vk').textContent=c.k;$('vt').textContent=c.h;
  $('vd').innerHTML=c.d.map(p=>`<p>${p}</p>`).join('');
  $('vm').innerHTML=c.m.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
- $('vs').innerHTML=Array.from({length:c.n},(_,k)=>{const z=c.sz?c.sz[k]:[16,9];const sq=z[0]===1;return `<img src="img/${c.id}-${pad(k+1)}.jpg" alt="${c.t}, lámina ${k+1} de ${c.n}" width="${z[0]*100}" height="${z[1]*100}" loading="${k<2?'eager':'lazy'}"${sq?' class="sq"':''}>`}).join('');
+ $('vs').innerHTML=Array.from({length:c.n},(_,k)=>{const z=c.sz?c.sz[k]:[16,9];const sq=z[0]<=z[1];return `<img src="img/${c.id}-${pad(k+1)}.jpg" alt="${c.t}, lámina ${k+1} de ${c.n}" width="${z[0]*100}" height="${z[1]*100}" loading="${k<2?'eager':'lazy'}"${sq?' class="sq"':''}>`}).join('');
  $('vn2').textContent=`Siguiente caso: ${nx.t} →`;
  $('vs').querySelectorAll('img').forEach(im=>{const fit=()=>{if(im.naturalWidth&&im.naturalWidth<1200)im.style.maxWidth=Math.round(im.naturalWidth)+'px'};im.complete?fit():im.addEventListener('load',fit)});
  if(!V.classList.contains('on')){last=document.activeElement;V.classList.add('on');document.body.style.overflow='hidden'}
