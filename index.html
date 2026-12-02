@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luna Grisales · Portafolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobria y elegante como su marca; el trabajo pone el color
+   IDEA: su papelería — negro, blanco y mármol líquido iridiscente, con la G de dos lunas como firma
+   PICTURE: túnel 3D de láminas reales que se atraviesa con el scroll
+   COLOUR and TYPE: #000/#fff + gradiente iridiscente (rosa, aqua, durazno, lila); logo vectorial + Montserrat fina (en lugar de Adam)
+   LAYOUT: intro (isotipo, telón), túnel con texto tecleado, manifiesto, casos, servicios en tendedero, perfil, contacto */
+:root{color-scheme:dark;--bg:#000;--bg2:#0e0e0f;--ink:#fff;--mut:#9b9aa0;--line:#262628;
+--iri:linear-gradient(115deg,#ff9fd2 0%,#ffc7a3 22%,#9ff0e6 45%,#8fb8ff 66%,#c9a6ff 84%,#ff9fd2 100%)}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{font-weight:200;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+b,strong{font-weight:500}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lab{font-size:13px;font-weight:400;color:var(--mut);margin:0 0 14px}
+.iri{background:url(tex/t4.jpg) center/180% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 14s ease-in-out infinite alternate}
+@keyframes flow{to{background-position:center 85%}}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:99px;font:400 14px Montserrat,sans-serif;text-decoration:none;border:1px solid #3a3a3d;background:transparent;color:var(--ink);cursor:pointer;transition:border-color .3s,background .3s,color .3s}
+.pill:hover{border-color:#fff}
+.pill.solid{background:#fff;color:#000;border-color:#fff}
+.pill.solid:hover{background:transparent;color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #9ff0e6;outline-offset:3px}
+svg.logo use,svg.iso use,.lg svg use{fill:currentColor}
+.tex{background-size:cover;background-position:center}
+/* liquid marble blob */
+.marble{position:absolute;border-radius:50%;filter:blur(50px) saturate(1.15);opacity:.6;pointer-events:none;background:url(tex/t4.jpg) center/cover;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* intro: isotype sweep, then curtain lifts */
+.intro{position:fixed;inset:0;z-index:60;background:#000;display:grid;place-items:center;transition:transform 1s cubic-bezier(.77,0,.18,1)}
+.intro.up{transform:translateY(-100%)}
+.intro.gone{display:none}
+.ilogo{display:grid;justify-items:center;gap:6px}
+.intro svg.full{width:min(560px,80vw);overflow:visible;color:#fff}
+.intro use{fill:#fff}
+#ig{transform:translateX(453px);animation:shift 1.2s 2.45s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes shift{to{transform:translateX(0)}}
+.mw{opacity:0;transform-origin:367px 350px;transform:scale(.82);animation:moonin 1s .1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes moonin{to{opacity:1;transform:scale(1)}}
+.moon{animation:fadeout .35s 1.95s ease forwards}
+@keyframes fadeout{to{opacity:0}}
+.shadow{transform:translateX(780px);animation:wane 1.3s .9s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes wane{to{transform:translateX(0)}}
+.gr{opacity:0;animation:fadein .45s 1.9s ease forwards}
+@keyframes fadein{to{opacity:1}}
+.wr{transform:scaleX(0);transform-origin:660px 0;animation:write 1.4s 2.65s cubic-bezier(.45,0,.25,1) forwards}
+@keyframes write{to{transform:scaleX(1)}}
+.itag{margin:0;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#bdbcc2;opacity:0;animation:fadein .8s 3.7s forwards}
+.intro .glow{position:absolute;width:300px;height:300px;opacity:0;animation:glow 1.4s .4s ease forwards}
+@keyframes glow{to{opacity:.3}}
+.intro .skip{position:absolute;bottom:26px;font-size:12px;color:#5c5b60;background:none;border:0;cursor:pointer;font-family:inherit;padding:12px}
+/* nav */
+nav{position:fixed;z-index:20;top:14px;left:50%;transform:translate(-50%,-10px);opacity:0;transition:opacity .8s ease,transform .8s ease;display:flex;align-items:center;gap:6px 22px;padding:6px 6px 6px 20px;border-radius:99px;background:rgb(10 10 11/.72);backdrop-filter:blur(14px);border:1px solid var(--line);max-width:calc(100vw - 24px)}
+nav.on{opacity:1;transform:translate(-50%,0)}
+nav .home{display:flex;color:#fff}
+nav .logo{height:26px;width:auto}
+nav .lk{display:flex;gap:18px}
+nav .lk a{text-decoration:none;font-size:13px;color:var(--mut);padding:10px 0;font-weight:400}
+nav .lk a:hover{color:#fff}
+nav .pill{min-height:38px;padding:0 16px;font-size:13px}
+@media(max-width:640px){nav .lk{display:none}}
+/* tunnel */
+.space{height:340vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:900px;background:radial-gradient(55% 45% at 50% 50%,#121216,#000 75%)}
+.world{position:absolute;inset:0;z-index:1;transform-style:preserve-3d}
+.stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(38% 22% at 50% 50%,rgb(0 0 0/.78),transparent 100%)}
+.fl{position:absolute;left:50%;top:50%;border:0;padding:0;cursor:pointer;width:calc(var(--w) * clamp(.55px,.078vw,1px));height:calc(var(--h) * clamp(.55px,.078vw,1px));border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgb(0 0 0/.7);will-change:transform,opacity;background:var(--bg2);opacity:0}
+.fl img{width:100%;height:100%;object-fit:cover}
+.htxt{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;pointer-events:none;padding:0 20px;text-shadow:0 2px 30px #000,0 0 6px #000}
+.type{font:300 clamp(20px,2.6vw,34px)/1.35 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.14em;min-height:2.8em;max-width:20em;margin:0 auto}
+.type .iri{text-shadow:none;font-weight:400}
+.caret{display:inline-block;width:2px;height:1em;background:#fff;vertical-align:-.12em;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.htxt p{margin:18px 0 0;color:var(--mut);font-size:13px;letter-spacing:.06em;opacity:0;transition:opacity 1s}
+.htxt p.on{opacity:1}
+.cue{position:absolute;z-index:2;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transition:opacity 1s}
+.cue i{width:1px;height:36px;background:linear-gradient(#fff,transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* manifesto */
+.mani{background:linear-gradient(rgb(255 255 255/.42),rgb(255 255 255/.42)),url(tex/t4.jpg) center/cover;color:#0a0a0a;position:relative;overflow:hidden}
+.mani .lab{text-align:center;color:#3c2f45}
+.mani p.big{font:300 clamp(22px,3.2vw,42px)/1.5 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-align:center;max-width:24em;margin:0 auto}
+.mani .w{opacity:.18;transition:opacity .35s ease}.mani .w.on{opacity:1}
+.tag{position:absolute;font:500 12px Montserrat,sans-serif;padding:6px 14px;border-radius:99px;background:#0a0a0a;color:#fff;white-space:nowrap;transform:rotate(var(--r)) translateY(10px);opacity:0;transition:opacity .6s ease,transform .6s ease;box-shadow:0 8px 20px rgb(0 0 0/.08)}
+.tag.on{opacity:1;transform:rotate(var(--r))}
+@media(max-width:700px){.tag{display:none}}
+/* cases */
+.head{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between;margin-bottom:32px}
+.head h2{font-size:clamp(40px,6vw,80px)}
+.head p{color:var(--mut);margin:0;max-width:30em}
+.mq{overflow:hidden;padding:8px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.row{display:flex;gap:16px;width:max-content;animation:slide var(--t,60s) linear infinite}
+.row.rev{animation-direction:reverse}
+.mq:hover .row{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(calc(-50% - 8px))}}
+.tile{all:unset;cursor:pointer;flex:none;display:block}
+.tile .im{height:clamp(190px,24vw,320px);border-radius:10px;overflow:hidden;background:var(--bg2)}
+.tile img{height:100%;width:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tile:hover img{transform:scale(1.04)}
+.tile span{display:block;font-size:13px;margin-top:10px;color:var(--mut)}
+.tile b{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+/* social arc */
+.soc{position:relative;overflow:hidden;background:linear-gradient(rgb(0 0 0/.55),rgb(0 0 0/.55)),url(tex/t9.jpg) center/cover}
+.soc .head p{color:#e8e6ee}
+.arc{display:flex;align-items:flex-start;gap:clamp(14px,2vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;padding:40px max(40vw,20px) 70px;scrollbar-width:none}
+.arc::-webkit-scrollbar{display:none}
+.post{flex:none;width:clamp(200px,22vw,290px);scroll-snap-align:center;border-radius:12px;overflow:hidden;box-shadow:0 24px 50px rgb(0 0 0/.5);transition:transform .25s ease-out;will-change:transform;background:#111}
+.post img{width:100%;height:auto}
+.post figcaption{font-size:12px;padding:8px 12px;background:#fff;color:#111}
+.ctr{display:flex;gap:10px;justify-content:center}
+/* logos */
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lg .b{aspect-ratio:16/10!important}
+@media(max-width:700px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lg{margin:0}
+.lg .b{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;background:var(--b)}
+.lg img,.lg svg{max-width:68%;max-height:58%;width:auto;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.lg svg{width:68%}
+.lg:hover img,.lg:hover svg{transform:scale(1.06)}
+.lg figcaption{font-size:13px;color:var(--mut);margin-top:10px}
+.lg figcaption b{color:#fff;display:block}
+/* services */
+.svc{background:var(--bg2);overflow:hidden;position:relative}
+.line{position:relative;height:clamp(400px,40vw,460px);margin-top:20px}
+.line svg{position:absolute;left:0;right:0;top:0;width:100%;height:80px}
+.hang{position:absolute;inset:0;display:flex;justify-content:space-around;gap:10px;padding:0 1%}
+.card{position:relative;width:clamp(150px,15vw,200px);margin-top:var(--m);transform-origin:50% -26px;animation:sway var(--d) ease-in-out infinite alternate;flex:none}
+.card::before{content:"";position:absolute;left:50%;top:-26px;width:1px;height:26px;background:#56555a}
+.card::after{content:"";position:absolute;left:calc(50% - 4px);top:-32px;width:8px;height:18px;border-radius:2px;background:#d9d9dc}
+.card .in{border-radius:4px;overflow:hidden;min-height:250px;display:flex;flex-direction:column;box-shadow:0 20px 40px rgb(0 0 0/.5);background:#fff;color:#0a0a0a}
+.card .tx{height:86px;background-size:cover;background-position:center}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;justify-content:space-between;flex:1}
+.card h3{font-size:18px;font-weight:500;line-height:1.2}
+.card p{margin:10px 0 0;font-size:13px;line-height:1.5}
+.card small{font-size:12px;opacity:.6}
+@keyframes sway{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(var(--a))}}
+@media(max-width:900px){.line{height:auto;overflow-x:auto;padding:40px 0 20px}.line svg{display:none}.hang{position:static;justify-content:flex-start;gap:18px;padding:30px 4px 0;width:max-content;border-top:1px solid #56555a}.card{margin-top:0}}
+/* more + about */
+.list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 40px}
+.list li{padding:18px 0;border-bottom:1px solid var(--line)}
+.list b{display:block;font-size:17px}
+.list small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.ab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.ab h2{font-size:clamp(34px,4.6vw,56px)}
+.ab p{max-width:38em;color:#cfcfd4}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cols h3{font-size:14px;margin-bottom:8px;font-weight:500}
+.cols ul{list-style:none;padding:0;margin:0 0 22px;font-size:14px}
+.cols li{padding:8px 0;border-bottom:1px solid var(--line)}
+.cols li small{display:block;color:var(--mut);font-size:12px}
+/* contact */
+.contact{position:relative;overflow:hidden;background:linear-gradient(100deg,rgb(0 0 0/.92) 0%,rgb(0 0 0/.75) 45%,rgb(0 0 0/.35) 100%),url(tex/t1.jpg) center/cover}
+.contact form{background:rgb(0 0 0/.45);backdrop-filter:blur(16px);border:1px solid rgb(255 255 255/.12);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.cg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.cg h2{font-size:clamp(32px,4.6vw,60px);text-transform:uppercase;letter-spacing:.04em}
+form{display:grid;gap:12px}
+label{font-size:12px;color:var(--mut);display:grid;gap:6px;font-weight:400}
+input,select,textarea{font:300 16px Montserrat,sans-serif;color:#fff;background:rgb(255 255 255/.03);border:1px solid #3a3a3d;border-radius:99px;padding:12px 18px;min-height:46px}
+textarea{border-radius:18px;min-height:120px;resize:vertical}
+select option{background:#111}
+.ok{font-size:13px;color:#9ff0e6;min-height:1.4em;margin:0}
+footer{position:relative;font-size:12px;color:var(--mut);margin-top:64px;display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:22px}
+footer .logo{height:34px;width:auto;color:#fff}
+/* viewer */
+.viewer{position:fixed;inset:0;z-index:40;background:#000;overflow-y:auto;display:none}
+.viewer.on{display:block;animation:vin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateY(30px)}}
+.vbar{position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px max(4vw,14px);background:rgb(0 0 0/.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.vbar b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar div{display:flex;gap:8px;flex:none}.vbar .pill{padding:0 14px}
+.vin{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(4vw,14px) 80px}
+.vtop{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 56px;margin-bottom:clamp(28px,4vw,48px)}
+.vtop h2{font-size:clamp(32px,4.4vw,54px);margin-bottom:18px}
+.vtop p{color:#cfcfd4;max-width:40em;margin:0 0 12px}
+.vtop dl{margin:0;display:grid;gap:14px;align-content:start;font-size:14px;border-left:1px solid var(--line);padding-left:24px}
+.vtop dt{color:var(--mut);font-size:12px;font-weight:400}.vtop dd{margin:2px 0 0}
+.slides{display:grid;gap:clamp(10px,1.4vw,18px)}
+.slides{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slides img{grid-column:1/-1;width:100%;height:auto;border-radius:8px;background:var(--bg2)}
+.slides img.sq{grid-column:auto}
+.next{margin-top:48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.ab,.vtop,.cg{grid-template-columns:1fr}.vtop dl{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}}
+@media(max-width:560px){.cols{grid-template-columns:1fr}.vbar .hide{display:none}}
+@media(prefers-reduced-motion:reduce){#ig,.mw,.moon,.shadow,.gr,.wr,.itag{animation:none!important}#ig{transform:none}.moon{opacity:0}.gr,.mw,.itag{opacity:1}.wr{transform:none}.row,.card,.cue i,.marble,.iri{animation:none}.mani .w{opacity:1}.tag{opacity:1;transform:rotate(var(--r))}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="lg-g" fill-rule="evenodd" d="M308.0 698.4C294.3 697.4 274.3 694.7 260.8 691.9C142.3 667.9 46.1 582.5 8.2 467.5C2.4 450.0 2.2 446.3 7.8 462.0C14.1 479.5 16.7 485.4 25.6 503.1C72.5 595.8 162.4 662.0 264.2 678.9C283.4 682.1 295.5 683.0 318.5 683.0C341.6 683.0 353.6 682.1 373.0 678.9C426.5 670.0 478.0 647.1 521.0 613.0C534.1 602.7 562.1 574.7 572.4 561.8C598.1 529.6 619.3 488.0 630.3 448.5C634.5 433.3 638.2 415.5 640.8 397.8L642.6 385.2L626.6 384.6C617.7 384.2 567.8 382.8 515.5 381.5C463.2 380.2 413.1 378.8 404.0 378.5C394.9 378.2 369.7 377.5 348.0 377.0C326.3 376.5 302.2 375.8 294.5 375.5C286.8 375.3 259.1 374.5 233.0 373.9C206.9 373.3 181.4 372.5 176.5 372.0L167.5 371.3L176.6 371.1C188.5 371.0 538.9 361.5 611.3 359.4C642.0 358.5 667.5 358.1 667.8 358.5C669.1 359.7 669.2 382.0 668.1 395.2C661.7 467.4 627.7 539.2 573.5 594.9C518.0 651.9 446.9 687.2 368.5 696.5C355.8 698.0 318.9 699.2 308.0 698.4ZM298.0 615.9C206.0 606.4 121.8 555.6 71.4 479.0C39.0 429.7 22.1 376.5 20.3 318.0C17.0 211.0 69.5 110.0 159.0 51.1C242.9 -4.1 348.4 -15.1 441.5 21.7C509.9 48.7 565.5 97.9 600.4 162.2C603.0 167.1 604.9 171.0 604.7 171.0C604.4 171.0 602.0 168.0 599.4 164.3C587.1 147.0 564.4 123.6 546.8 109.9C517.6 87.2 483.4 69.7 449.3 60.1C369.1 37.4 284.6 50.8 215.3 97.2C156.1 136.7 113.1 199.5 97.6 269.0C92.3 292.9 91.5 300.6 91.5 330.5C91.5 362.5 92.5 371.8 99.2 398.5C118.9 477.7 171.3 543.8 243.5 580.6C282.8 600.7 319.7 610.2 364.5 611.9L382.5 612.5L374.5 613.8C353.5 617.0 318.5 618.0 298.0 615.9Z"/><path id="lg-r" fill-rule="evenodd" d="M1289.2 525.1C1282.3 522.7 1278.9 519.4 1274.1 510.1C1265.2 492.7 1259.9 469.8 1256.9 435.5C1256.3 428.4 1255.6 422.3 1255.4 422.1C1255.3 421.9 1253.6 422.7 1251.8 423.9C1244.3 428.7 1226.0 436.9 1219.0 438.6C1204.9 442.0 1188.5 440.0 1178.7 433.8C1173.9 430.7 1164.7 420.3 1161.8 414.5C1160.1 411.1 1157.0 401.2 1156.1 396.1C1155.5 392.7 1155.4 392.8 1148.5 405.1C1141.1 418.3 1132.5 435.0 1127.3 446.5C1123.7 454.6 1110.0 473.1 1103.2 479.1C1090.0 490.7 1079.1 491.9 1067.4 483.1C1060.7 478.0 1058.3 473.3 1057.1 462.6C1055.5 448.7 1057.5 438.3 1065.5 419.6C1066.0 418.4 1066.0 417.9 1065.3 418.3C1064.8 418.6 1059.9 419.6 1054.4 420.4C1049.0 421.2 1039.8 423.3 1034.0 425.0C1023.9 428.0 1004.1 437.0 999.1 440.9L996.7 442.8L1002.9 450.3C1006.3 454.5 1009.7 459.4 1010.4 461.2C1015.2 473.1 1012.0 489.7 1002.8 499.6C996.8 506.1 989.7 510.0 983.7 510.0C975.7 510.0 966.6 505.0 963.3 498.7C961.2 494.6 960.4 479.2 961.9 472.0C963.4 465.0 968.0 455.5 972.5 450.3L976.1 446.1L972.6 444.3C968.5 442.2 959.0 434.7 950.9 427.2C947.8 424.3 945.0 422.3 944.9 422.9C944.7 423.4 940.1 428.8 934.8 434.9C923.2 447.9 911.9 456.7 897.7 463.7C884.2 470.5 877.4 472.4 867.0 472.4C859.6 472.5 857.7 472.1 852.8 469.7C842.6 464.7 836.2 455.3 831.8 439.0C829.8 431.5 829.5 428.2 829.5 410.2C829.5 387.1 829.5 387.0 837.6 387.0C844.3 387.0 844.9 388.2 843.3 398.6C840.8 414.7 843.9 440.0 849.5 449.6C853.9 457.0 861.0 461.0 869.9 461.0C872.4 461.0 878.6 459.6 883.6 458.0C902.3 451.7 922.3 437.6 937.1 420.0L941.8 414.5L940.2 407.0C937.1 391.6 942.1 377.6 955.4 364.5C965.6 354.5 971.1 351.5 980.0 351.5C987.1 351.6 991.6 353.3 995.6 357.7C997.7 359.9 998.0 361.3 998.0 367.6C998.0 374.4 997.8 375.0 994.9 377.4C991.4 380.4 990.0 380.6 986.1 378.6C983.4 377.2 981.0 373.3 981.0 370.5C981.0 368.1 977.8 368.8 972.6 372.0C965.8 376.3 963.2 379.5 959.3 388.0C955.0 397.3 954.7 402.6 958.3 409.6C961.4 415.5 965.1 419.5 975.0 427.0C986.5 435.7 986.5 435.7 991.4 432.2C1002.3 424.4 1017.3 419.1 1043.0 414.0C1053.7 411.8 1064.8 409.8 1067.5 409.4C1072.0 408.9 1073.0 408.2 1076.7 403.9C1085.9 393.0 1098.5 384.7 1110.6 381.6C1121.7 378.7 1133.9 380.0 1136.1 384.2C1137.4 386.7 1136.7 392.3 1134.5 395.6C1133.1 397.8 1132.2 398.0 1125.7 398.0C1111.2 398.1 1102.4 401.9 1090.3 413.4C1083.5 419.8 1081.2 422.7 1078.0 429.4C1073.6 438.5 1070.4 453.4 1071.6 459.8C1073.4 469.9 1077.0 474.0 1083.8 474.0C1093.4 474.0 1110.0 452.1 1128.2 415.3C1134.8 402.0 1141.0 390.0 1142.0 388.8C1151.0 377.5 1151.4 377.1 1155.1 377.1C1157.7 377.0 1159.4 377.7 1161.2 379.4C1164.5 382.8 1165.3 384.7 1169.0 398.5C1172.9 412.9 1174.6 416.5 1179.9 421.3C1188.0 428.6 1191.6 430.2 1200.9 430.7C1209.2 431.1 1210.0 430.9 1224.0 426.0C1232.0 423.2 1239.9 420.5 1241.6 420.1C1245.0 419.2 1246.8 418.1 1251.9 413.8L1255.1 411.0L1254.5 379.8C1252.8 298.4 1258.9 212.3 1273.6 111.5C1277.2 86.9 1283.5 57.6 1287.2 48.3C1292.2 35.4 1303.4 33.0 1308.9 43.7C1310.6 46.9 1310.3 51.1 1307.6 62.4C1306.3 67.9 1304.6 75.2 1304.0 78.5C1302.3 87.0 1298.3 95.5 1294.3 99.0C1291.1 101.9 1290.9 102.3 1288.0 119.7C1281.1 161.2 1276.1 212.0 1272.5 276.5C1271.7 291.4 1270.5 310.7 1269.9 319.5C1268.4 342.2 1268.3 396.6 1269.7 422.5C1271.8 460.4 1276.7 484.8 1285.8 502.3C1289.7 509.8 1292.6 512.0 1298.8 512.0C1306.3 512.0 1321.0 500.0 1330.8 486.0C1333.3 482.4 1337.0 477.2 1339.1 474.5C1346.5 464.6 1367.0 428.2 1367.0 424.9C1367.0 424.0 1368.6 420.9 1370.6 418.0C1372.5 415.2 1374.8 411.1 1375.5 409.0C1377.6 403.1 1381.4 397.6 1389.2 389.4C1398.4 379.7 1402.1 377.8 1412.7 377.2L1421.0 376.7L1425.5 380.4C1431.3 385.2 1432.2 389.2 1428.9 396.3C1423.8 407.4 1411.4 415.4 1394.2 418.7L1384.9 420.5L1383.4 425.8C1381.3 433.0 1381.3 440.1 1383.4 448.8C1386.3 460.4 1390.3 464.0 1402.5 465.9C1415.3 467.8 1434.8 462.3 1451.7 451.8C1469.1 441.0 1473.0 438.4 1480.7 432.3C1485.0 428.9 1491.9 423.4 1496.0 420.2C1504.3 413.7 1503.7 415.3 1502.4 401.5C1500.8 384.8 1512.1 365.6 1529.5 355.1C1534.4 352.1 1536.1 351.6 1541.8 351.6C1546.9 351.5 1549.6 352.1 1553.4 353.9C1559.2 356.7 1561.0 360.3 1561.0 368.5C1561.0 373.5 1560.6 374.5 1558.0 377.2C1555.4 379.7 1554.4 380.1 1551.7 379.6C1547.8 378.9 1544.0 374.8 1544.0 371.4C1544.0 368.4 1542.3 368.3 1536.9 371.1C1529.8 374.6 1524.8 380.7 1521.2 389.7C1519.5 394.2 1518.0 398.8 1518.0 399.8C1518.0 402.9 1520.9 410.2 1523.7 414.3C1526.3 418.0 1544.6 432.9 1548.4 434.3C1549.5 434.8 1551.6 434.0 1554.3 432.1C1565.7 424.3 1581.0 418.9 1604.5 414.2C1631.0 408.9 1634.6 408.5 1637.5 410.4C1638.9 411.3 1640.0 412.7 1640.0 413.5C1640.0 415.6 1636.0 418.0 1632.3 418.0C1630.5 418.0 1627.1 418.4 1624.8 419.0C1622.4 419.5 1616.5 420.6 1611.5 421.5C1595.4 424.4 1571.2 433.8 1562.1 440.9L1559.6 442.8L1562.6 446.5C1575.2 462.6 1575.7 463.7 1574.8 477.4C1574.0 490.3 1566.4 502.1 1555.7 507.5C1549.0 510.8 1543.0 510.8 1536.4 507.5C1526.3 502.5 1524.1 498.0 1524.0 482.9C1524.0 470.1 1528.1 458.3 1535.6 450.1L1539.1 446.2L1534.5 443.7C1529.3 440.8 1523.5 436.1 1513.9 427.1L1507.1 420.8L1503.8 424.1C1502.0 426.0 1498.5 429.0 1496.0 430.7C1493.5 432.5 1488.8 436.3 1485.5 439.1C1475.7 447.4 1456.3 460.0 1444.5 465.6C1426.4 474.3 1412.7 477.7 1400.7 476.5C1384.2 474.9 1375.5 468.4 1371.5 454.5C1370.5 451.4 1369.5 449.2 1369.1 449.7C1368.7 450.1 1364.8 456.6 1360.5 464.0C1343.0 494.2 1330.1 511.0 1318.7 518.9C1306.9 527.0 1299.3 528.6 1289.2 525.1ZM989.8 494.6C996.9 490.9 1000.4 474.7 996.1 465.7C994.9 463.2 991.9 459.3 989.4 457.0C984.9 452.9 984.8 452.9 982.8 454.7C981.6 455.7 978.9 460.3 976.7 465.0C968.5 482.6 971.6 495.9 983.8 496.0C985.6 496.0 988.3 495.4 989.8 494.6ZM1555.0 492.1C1561.4 485.4 1562.8 474.1 1558.4 465.3C1556.1 460.5 1549.1 453.0 1547.1 453.0C1544.8 453.0 1536.6 469.6 1535.1 477.4C1534.2 482.4 1535.3 489.4 1537.4 492.2C1539.1 494.5 1542.7 495.9 1547.4 495.9C1550.7 496.0 1551.9 495.4 1555.0 492.1ZM714.7 489.9C710.3 487.3 709.3 482.0 706.5 444.8C705.6 433.9 704.7 412.4 704.3 397.1C703.6 363.9 703.5 364.0 712.3 364.0C715.4 364.0 718.5 364.6 719.7 365.5C721.9 367.0 721.9 367.2 721.3 396.3C721.0 412.5 721.2 427.3 721.7 429.5L722.6 433.5L725.8 423.8C732.7 402.5 746.4 376.6 755.6 367.4C767.5 355.5 776.4 351.0 788.0 351.0C794.1 351.0 795.8 351.5 802.4 354.9C806.6 357.0 812.2 360.5 815.0 362.5C819.0 365.4 820.0 366.7 820.0 369.1C820.0 371.3 819.5 372.0 818.1 372.0C814.8 372.0 810.7 370.0 807.5 367.0C803.9 363.5 797.6 361.1 789.9 360.3C782.1 359.5 776.5 362.3 767.4 371.5C759.4 379.6 753.5 390.2 743.2 415.0C736.1 432.2 732.7 442.8 730.5 454.1C729.7 458.7 728.5 464.3 727.9 466.5C727.3 468.7 726.5 473.9 726.3 478.1C725.8 484.4 725.3 486.3 723.3 488.4C720.8 491.1 717.7 491.7 714.7 489.9ZM1403.7 400.6C1408.5 398.1 1413.7 394.9 1415.0 393.4L1417.5 390.8L1411.0 391.2C1403.3 391.6 1400.1 393.5 1395.2 400.4C1391.0 406.3 1392.2 406.3 1403.7 400.6ZM835.5 371.0C833.3 368.6 832.3 360.1 834.0 357.1C835.4 354.4 840.8 351.0 843.6 351.0C844.7 351.0 846.5 351.9 847.6 353.1C849.4 355.1 849.4 355.4 847.7 361.8C846.7 365.4 845.3 369.5 844.4 370.7C842.6 373.6 838.0 373.7 835.5 371.0Z"/></defs></svg>
+<div class="intro" id="intro">
+  <div class="marble glow"></div>
+  <div class="ilogo">
+  <svg class="full" viewBox="-40 -40 1720 780" aria-label="Grisales">
+    <defs>
+      <mask id="moonmask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1900" height="1000"><rect x="-100" y="-100" width="1900" height="1000" fill="#fff"/><circle class="shadow" cx="420" cy="356" r="330" fill="#000"/></mask>
+      <mask id="wmask" maskUnits="userSpaceOnUse" x="600" y="-100" width="1100" height="1000"><rect class="wr" x="660" y="-100" width="1040" height="1000" fill="#fff"/></mask>
+      <filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <g id="ig">
+      <g class="mw"><circle class="moon" cx="367" cy="350" r="358" fill="#fff" mask="url(#moonmask)" filter="url(#mglow)"/></g>
+      <use class="gr" href="#lg-g"/>
+      <use href="#lg-r" mask="url(#wmask)"/>
+    </g>
+  </svg>
+  <p class="itag">Dirección creativa y diseño gráfico</p>
+  </div>
+  <button class="skip" id="skip" type="button">Saltar intro</button>
+</div>
+
+<nav id="nav" aria-label="Principal"><a class="home" href="#top" aria-label="Inicio"><svg class="logo" viewBox="0 0 1640 700"><use href="#lg-g"/><use href="#lg-r"/></svg></a><div class="lk"><a href="#casos">Casos</a><a href="#logos">Logos</a><a href="#servicios">Servicios</a><a href="#perfil">Perfil</a></div><a class="pill solid" href="#contacto">Hablemos</a></nav>
+
+<section class="space" id="top" aria-label="Presentación">
+  <div class="stage">
+    <div class="world" id="world"></div>
+    <div class="htxt"><div><h1 class="type" id="type" aria-live="polite"></h1><p id="sub">Luna Grisales · Diseñadora gráfica y directora de arte</p></div></div>
+    <div class="cue" id="cue">Desliza<i></i></div>
+  </div>
+</section>
+
+<section class="band mani" aria-label="Manifiesto">
+  <p class="lab">Grisales</p>
+  <p class="big" id="mtext">Desde la dirección creativa y el diseño gráfico, construyo, coordino y cuido la identidad visual de cada proyecto, para que comunique un mensaje, cuente una historia y se reconozca como marca.</p>
+  <span class="tag" style="--r:-6deg;left:6%;top:14%">Dirección creativa</span>
+  <span class="tag" style="--r:5deg;right:7%;top:20%">Identidad visual</span>
+  <span class="tag" style="--r:-3deg;left:9%;bottom:9%">Concepto visual</span>
+  <span class="tag" style="--r:7deg;right:10%;bottom:12%">Coherencia y narrativa</span>
+</section>
+
+<section class="band" id="casos" aria-labelledby="ct">
+  <div class="wrap head"><h2 id="ct">Casos</h2><p>Del concepto a cada pieza aplicada. Toca cualquier imagen para ver el caso completo.</p></div>
+  <div class="mq"><div class="row" id="r1" style="--t:70s"></div></div>
+  <div class="mq" style="margin-top:14px"><div class="row rev" id="r2" style="--t:80s"></div></div>
+  <div class="wrap chips" id="chips"></div>
+</section>
+
+<section class="band" id="logos" aria-labelledby="lt" style="padding-top:0">
+  <div class="wrap head"><h2 id="lt">Logos</h2><p>Marcas que he creado o fortalecido.</p></div>
+  <div class="wrap lgrid" id="lgrid"></div>
+</section>
+
+<section class="band soc" aria-labelledby="sct">
+  <div class="wrap head"><h2 id="sct">Redes sociales</h2><p>Posts, carruseles e historias para salud, energía y finanzas: contenido cercano, con personas reales y una línea gráfica reconocible. Desliza para recorrerlas.</p></div>
+  <div class="arc" id="arc" tabindex="0" aria-label="Publicaciones para redes"></div>
+  <div class="ctr"><button class="pill" type="button" id="ap">← Anterior</button><button class="pill" type="button" id="an">Siguiente →</button></div>
+</section>
+
+<section class="band svc" id="servicios" aria-labelledby="st">
+  <div class="wrap head"><h2 id="st">Servicios</h2><p>Lo que puedo hacer por tu marca, de la estrategia a la última pieza.</p></div>
+  <div class="line">
+    <svg viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q500 70 1000 8" fill="none" stroke="#56555a" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+    <div class="hang" id="hang"></div>
+  </div>
+</section>
+
+
+
+<section class="band" id="perfil" aria-labelledby="pt" style="padding-top:0">
+  <div class="wrap ab">
+    <div>
+      <p class="lab">Perfil</p>
+      <h2 id="pt">Identidad, coherencia y <span class="iri">una historia</span> que contar.</h2>
+      <p>Soy diseñadora gráfica y directora creativa. En CEDENAR dirigí la identidad de eventos como el aniversario de 70 años y el II Foro de Transición Energética Justa; también he trabajado con la Fundación Hospital San Pedro, el Instituto Cancerológico de Nariño y marcas como Loopay, Bancoldex, ADL Drywall, Vallejo Hermanos y Moobuz.</p>
+      <p>Me interesa que cada pieza tenga una razón: entender el problema, ordenar la marca y contarla con calidez. La inteligencia artificial es para mí una herramienta de apoyo: me ayuda a sistematizar procesos, agilizar cronogramas y crear imágenes de referencia.</p>
+    </div>
+    <div class="cols">
+      <div><h3>Formación</h3><ul>
+        <li>Máster en Diseño y Dirección de Arte<small>ESDESIGN Barcelona · 2022–2023</small></li>
+        <li>Diseño Gráfico, tesis laureada<small>Universidad CESMAG</small></li>
+      </ul><h3>Idiomas</h3><ul><li>Español nativo</li><li>Inglés B1</li></ul></div>
+      <div><h3>Herramientas</h3><ul>
+        <li>Illustrator, Photoshop, InDesign<small>Identidad y editorial</small></li>
+        <li>Premiere Pro, After Effects, CapCut<small>Video y motion</small></li>
+                <li>Claude, Veo 3, Flow, Nano Banana<small>Asistentes para organizar y agilizar</small></li>
+        <li>Microsoft 365</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto" aria-labelledby="cn">
+  <div class="wrap cg">
+    <div>
+      <h2 id="cn">Toda gran marca empezó con una <span class="iri">conversación</span></h2>
+      <p style="color:var(--mut);max-width:30em;margin:20px 0 24px">Disponible para trabajo remoto, por proyecto o para cambiar de ciudad.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="pill" href="mailto:lunagrisales0525@gmail.com">lunagrisales0525@gmail.com</a>
+        <a class="pill" href="https://wa.me/573017676706" target="_blank" rel="noopener">WhatsApp +57 301 767 6706</a>
+        <a class="pill" href="https://www.behance.net/lunagrisales" target="_blank" rel="noopener">Behance</a>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <label>Tu nombre<input id="fn" autocomplete="name" required></label>
+      <label>Correo<input id="fe" type="email" autocomplete="email" required></label>
+      <label>Marca o proyecto<input id="fb"></label>
+      <label>¿Qué estás buscando?<select id="fs"><option>Branding e identidad visual</option><option>Identidad para un evento</option><option>Contenido para redes</option><option>Presentaciones corporativas</option><option>Dirección de arte para un proyecto</option><option>Una diseñadora para mi equipo</option><option>Otro</option></select></label>
+      <label>Cuéntame la idea<textarea id="fm"></textarea></label>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="pill solid" type="submit">Escribir por correo</button><button class="pill" type="button" id="fc">Copiar mensaje</button></div>
+      <p class="ok" id="fok" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="wrap"><footer><svg class="logo" viewBox="0 0 1640 700" aria-label="Grisales"><use href="#lg-g"/><use href="#lg-r"/></svg><span>Dirección creativa y diseño gráfico · © 2026</span></footer></div>
+</section>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vt">
+  <div class="vbar"><b id="vb"></b><div><button class="pill hide" id="vp" type="button">← Anterior</button><button class="pill" id="vn" type="button">Siguiente →</button><button class="pill solid" id="vx" type="button">Cerrar</button></div></div>
+  <div class="vin">
+    <div class="vtop"><div><p class="lab" id="vk"></p><h2 id="vt"></h2><div id="vd"></div></div><dl id="vm"></dl></div>
+    <div class="slides" id="vs"></div>
+    <div class="next"><button class="pill" id="vtop" type="button">Volver arriba</button><button class="pill solid" id="vn2" type="button"></button></div>
+  </div>
+</div>
+
+<script>
+{
+const C=[
+ {id:'cedenar-70',n:13,t:'CEDENAR 70 años',c:'Identidad de celebración',k:'Identidad de celebración · 2025',h:'Siete décadas conectando región',
+  d:['En 2025 CEDENAR cumplió 70 años llevando energía a Nariño. Para celebrarlo diseñé una identidad conmemorativa y la apliqué en todo el ciclo del aniversario: invitaciones a autoridades, el acto central, pantallas, actividades con colaboradores y piezas para redes.','Exploré cuatro rutas para el logo; la elegida funde el 7 y el 0 en una sola ola, que representa la energía en movimiento y la conexión con el territorio. El lema “Conectando Región” guió toda la comunicación.'],
+  m:[['Cliente','CEDENAR'],['Rol','Dirección de arte y diseño gráfico'],['Año','2025']]},
+ {id:'foro',n:14,t:'II Foro de Transición Energética Justa',c:'Identidad de evento',k:'Identidad gráfica de evento · 2025',h:'Energía con raíces en el territorio',
+  d:['El II Foro de Transición Energética Justa en Nariño reunió a gobierno, academia, empresas y comunidad durante dos días en la Universidad Mariana. CEDENAR lo organizó junto a aliados de la región.','Diseñé la identidad del evento y todas sus aplicaciones. Para hablar de una transición justa, la gráfica une la naturaleza de Nariño con la energía solar: un tucán andino, hojas y paneles solares, en una paleta de verdes, crema y dorado que se aleja del azul institucional.'],
+  m:[['Cliente','CEDENAR'],['Rol','Dirección de arte y diseño gráfico'],['Fecha','22 y 23 de septiembre de 2025']]},
+ {id:'loopay',n:13,t:'Loopay',c:'Presentaciones corporativas',k:'Presentaciones corporativas',h:'Diseño que habla el idioma de las finanzas',
+  d:['Loopay es una plataforma de tesorería digital que permite a las empresas cobrar, gestionar, conciliar y dispersar fondos, conectando las finanzas tradicionales con el mundo blockchain.','Diseñé dos presentaciones con un mismo lenguaje visual oscuro, premium y con energía: el pitch deck de la compañía y la propuesta del Fintech Golf Invitational Lima, un torneo para conectar líderes del ecosistema financiero y vender patrocinios.'],
+  m:[['Cliente','Loopay'],['Rol','Diseño de presentaciones'],['Entregables','Pitch deck (10 láminas) · Presentación de evento (18 láminas)']]},
+ {id:'circuito-6',n:10,t:'Circuito 6 · ADL Drywall',c:'Modelo comercial',k:'Modelo comercial · Presentación y plegable',h:'Apoyo gráfico para la fuerza comercial',
+  d:['ADL Drywall necesitaba explicarle a su equipo el Circuito 6, su modelo de venta en el canal de distribución, organizado en seis fases: preparación, conexión, negociación, ejecución, cierre y análisis.','Diseñé una presentación y un plegable que convierten ese proceso en una pista con forma de 6: cada fase es una bandera numerada y el asesor avanza de una etapa a la siguiente, así el proceso se entiende como un camino y no como una lista de tareas.'],
+  m:[['Cliente','ADL Drywall'],['Rol','Diseño gráfico'],['Entregables','Presentación (8 láminas) · Plegable tríptico']]},
+ {id:'vallejo',n:10,t:'Vallejo Hermanos Ingenieros',c:'Fortalecimiento de marca',k:'Fortalecimiento de marca · Sistema de identidad visual · 2024',h:'Coherencia para una marca con historia',
+  d:['Vallejo Hermanos es una empresa de ingeniería nariñense con más de 30 años de trayectoria en soluciones eléctricas y energéticas, entre ellas energía solar. La marca operaba con piezas sueltas y sin criterio unificado: el reto no era crear una marca nueva, sino darle coherencia y profesionalismo a una que ya tenía historia.','El proyecto abarcó manual de identidad visual, portafolio de servicios, redes sociales y su primera página web, además de consultoría y capacitación al equipo interno. Como parte del sistema nació Otto, un personaje que le da a la marca un rostro cercano.'],
+  m:[['Cliente','Vallejo Hermanos Ingenieros S.A.S.'],['Rol','Dirección de arte, diseño de marca y web · Consultoría de marca'],['Año','2024']],sz:[[16,9],[16,9],[16,9],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1]]},
+ {id:'moobuz',n:10,t:'Moobuz',c:'Identidad de marca',k:'Identidad de marca · Ropa infantil',h:'Una marca tan suave como su tela',
+  d:['Moobuz fabrica y confecciona ropa para niños y niñas de diferentes edades; su diferencia está en la suavidad y la buena calidad de la tela, y eso debía sentirse en la marca.','El logotipo parte de la tipografía Soft Cantle, que evoca la suavidad del sonido “buz”. El símbolo, de formas redondeadas y enlazadas, forma una luna y transmite comodidad, reflejando los valores de la marca: amor, cuidado, comodidad, sencillez y suavidad.'],
+  m:[['Cliente','Moobuz'],['Rol','Diseño de identidad visual'],['Entregables','Logotipo, patrón, aplicaciones y mockups']],sz:[[1600,1236],[1600,427],[1600,808],[1600,1008],[1600,1067],[1600,960],[1600,808],[1600,1027],[1600,1067],[1600,939]]},
+ {id:'hospital',n:7,t:'Fundación Hospital San Pedro',c:'Campañas y contenido en salud',k:'Campañas de salud · Contenido para redes · 2022',h:'Cada gota cuenta',
+  d:['Para la Fundación Hospital San Pedro, en Pasto, diseñé campañas y contenido para redes con un mismo cuidado: comunicar temas de salud de forma cercana, clara y humana.','La campaña “Cada gota cuenta”, junto a la red de donantes Salvavidas, convierte una bolsa de sangre en el soporte del mensaje, con un lettering que dibuja la gota y el corazón. También diseñé el afiche de donación de órganos de la primera Unidad de Trasplantes de Nariño y las piezas para fechas como el Día de la Mujer y los días del bacteriólogo y del historiador.'],
+  m:[['Cliente','Fundación Hospital San Pedro · Pasto'],['Rol','Diseño gráfico y contenido para redes'],['Entregables','Campaña de donación, afiche, propuesta de logotipo, banners y posts']]},
+ {id:'icn',n:12,t:'Instituto Cancerológico de Nariño',c:'Comunicación en salud',k:'Comunicación en salud e identidad de eventos · 2023–2024',h:'Comunicación que acompaña',
+  d:['Para el Instituto Cancerológico de Nariño (ICN), en Pasto, diseñé piezas de comunicación para pacientes, cuidadores y colaboradores, cuidando que la información médica se entendiera con claridad y se sintiera cercana.','El trabajo incluye la identidad de la 6ta Semana de la Esperanza, dedicada a la prevención del cáncer de mama (octubre de 2024), y de la Escuela de Cuidadores “Cuidando al cuidador”; guías sobre cáncer de mama, quimioterapia, radioterapia, braquiterapia y preparación para exámenes; la invitación a la entrega de la acreditación ICONTEC, protocolos, infografías y piezas de cultura institucional.'],
+  m:[['Cliente','Instituto Cancerológico de Nariño · Pasto'],['Rol','Diseño gráfico y comunicación visual'],['Entregables','Identidad de evento y de programa, guías para pacientes, protocolos, infografías e invitaciones']]},
+ {id:'cooltra',n:13,t:'Cooltra · Campaña exterior',c:'Dirección de arte de campaña',k:'Dirección de arte · Proyecto real ESDESIGN Barcelona · 2022',h:'En una Cooltra cuido el ambiente',
+  d:['Cooltra es un servicio de motos eléctricas compartidas presente en ciudades como Barcelona, Madrid, Roma, Milán, Lisboa y París. Como proyecto real del máster en ESDESIGN Barcelona, desarrollé una campaña exterior dirigida a jóvenes: estudiantes, turistas y personas cosmopolitas y sociales.','El proceso partió del análisis de la marca, del público y de la competencia directa (Yego, Revel y Acciona), y de dos moodboards de dirección de arte. La propuesta final convierte la ciudad en blanco y negro en el escenario y traza una vía azul con el color corporativo, por la que la moto avanza: la movilidad sostenible como el camino que da color a la ciudad. La campaña se aplicó en mupis, marquesinas y pantallas del metro.'],
+  m:[['Proyecto','Proyecto real · Máster en Diseño y Dirección de Arte, ESDESIGN Barcelona'],['Rol','Dirección de arte y diseño de campaña'],['Entregables','Investigación, moodboards, key visual y aplicaciones en exterior']]},
+ {id:'bancoldex',n:9,t:'Webinars Bancoldex',c:'Redes sociales',k:'Diseño para redes sociales · 2024',h:'Un ciclo, tres temas, una misma voz visual',
+  d:['Bancoldex, el banco de desarrollo empresarial de Colombia, realizó un ciclo de webinars para empresarios sobre economía circular, energías limpias y comunicación efectiva.','Diseñé las piezas de convocatoria con un sistema gráfico que hace reconocible el ciclo y, al mismo tiempo, diferencia cada tema con su propio color.'],
+  m:[['Cliente','Bancoldex'],['Rol','Diseño gráfico · freelance'],['Entregables','Piezas para Instagram, Facebook y LinkedIn']]}
+];
+const $=id=>document.getElementById(id);
+const pad=i=>String(i).padStart(2,'0');
+const T=Object.fromEntries(C.map(c=>[c.id,c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* typewriter */
+const L1=['Toda marca empieza ','como una ',['idea','iri'],'.'],L2=['Una idea que ',['conecta','iri'],'.'];
+let typeRun=0;
+const typeOut=async parts=>{const run=++typeRun,el=$('type');
+  const segs=parts.map(p=>Array.isArray(p)?{s:p[0],c:p[1]}:{s:p,c:''});
+  const render=n=>{let left=n,h='';for(const g of segs){const t=g.s.slice(0,Math.max(0,left));left-=g.s.length;if(t)h+=g.c?`<span class="${g.c}">${t}</span>`:t}el.innerHTML=h+'<span class="caret"></span>'};
+  const total=segs.reduce((a,g)=>a+g.s.length,0);
+  if(RM){render(total);return}
+  for(let i=0;i<=total;i++){if(run!==typeRun)return;render(i);await wait(i===0?0:48+Math.random()*40)}};
+let line=1;
+
+/* intro sequence */
+const intro=$('intro'),nav=$('nav');
+let started=false;
+const start=async()=>{if(started)return;started=true;
+  intro.classList.add('up');reveal();
+  await wait(RM?0:700);await typeOut(L1);
+  $('sub').classList.add('on');nav.classList.add('on');$('cue').style.opacity='1';
+  setTimeout(()=>intro.classList.add('gone'),1200)};
+$('skip').addEventListener('click',start);
+setTimeout(start,RM?0:4500);
+
+/* tunnel */
+const F=[['cedenar-70','cover'],['foro','06'],['loopay','08'],['circuito-6','03'],['bancoldex','05'],['cedenar-70','04'],['foro','cover'],['loopay','cover'],['circuito-6','09'],['bancoldex','cover'],['cedenar-70','12'],['foro','13'],['loopay','11'],['circuito-6','cover'],['bancoldex','07'],['cedenar-70','07'],['foro','03'],['loopay','04'],['vallejo','cover'],['moobuz','cover'],['hospital','cover'],['hospital','02'],['cooltra','cover'],['icn','cover'],['cooltra','09'],['icn','05'],['vallejo','05'],['moobuz','05']];
+const W=$('world'),N=F.length,DEPTH=3600;
+const fl=F.map(([id,s],i)=>{
+  const a=i*2.399+.6,r=0.48+((i*37)%10)/24;
+  const el=document.createElement('button');el.className='fl';el.type='button';el.dataset.id=id;el.setAttribute('aria-label','Abrir caso '+T[id].t);
+  const sq=(id==='vallejo'&&s!=='cover'&&+s>3),w=s==='cover'?260:sq?200:300;el.style.setProperty('--w',w);el.style.setProperty('--h',Math.round(s==='cover'?w*1264/1616:sq?w:id==='moobuz'?w*2/3:w*9/16));
+  el.innerHTML=`<img src="img/${id}-${s}.jpg" alt="" decoding="async">`;W.appendChild(el);
+  return {el,x:Math.cos(a)*r,y:Math.sin(a)*r*.75,z:-420-(i/(N-1))*DEPTH}});
+const space=document.querySelector('.space');
+let mx=0,my=0,shown=0,raf=0;
+const reveal=()=>{if(RM){shown=1;tick();return}const t0=performance.now();const step=t=>{shown=Math.min(1,(t-t0)/1400);tick();if(shown<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;tick()},{passive:true});
+const tick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+const draw=()=>{raf=0;
+  const r=space.getBoundingClientRect(),tot=space.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot));
+  const ease=1-Math.pow(1-shown,3),cam=p*(DEPTH+200)-(1-ease)*900;
+  const sx=Math.min(innerWidth,1400)*.62,sy=innerHeight*.62;
+  W.style.transform=`rotateY(${mx*6}deg) rotateX(${-my*5}deg)`;
+  for(const f of fl){const d=f.z+cam,k=1-f.z/3200;
+    const o=ease*Math.min(1,Math.max(0,(d+DEPTH*.9)/900))*Math.min(1,Math.max(0,(700-d)/400));
+    f.el.style.opacity=o.toFixed(3);f.el.style.pointerEvents=o>.5?'auto':'none';
+    f.el.style.transform=`translate(-50%,-50%) translate3d(${f.x*sx*k}px,${f.y*sy*k}px,${d}px)`}
+  $('cue').style.transform=`translateX(-50%) translateY(${p*40}px)`;
+  const want=p>.32?2:1;if(started&&want!==line&&typeRun>0){line=want;typeOut(want===2?L2:L1)}
+  document.querySelector('.htxt').style.opacity=String(Math.max(0,1-Math.max(0,p-.62)*3.2));
+};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);draw();
+
+/* manifesto */
+const mt=$('mtext');mt.innerHTML=mt.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+const ws=[...mt.querySelectorAll('.w')],tags=[...document.querySelectorAll('.tag')],mani=document.querySelector('.mani');
+const lit=()=>{const r=mani.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height*.9)));
+  const k=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<k));tags.forEach((t,i)=>t.classList.toggle('on',p>(i+1)/(tags.length+1)))};
+addEventListener('scroll',()=>requestAnimationFrame(lit),{passive:true});lit();
+
+/* marquee */
+const R1=C.map(c=>[c.id,'cover']),R2=[['cedenar-70','04'],['cooltra','10'],['icn','01'],['hospital','01'],['moobuz','01'],['foro','06'],['vallejo','01'],['loopay','08'],['moobuz','05'],['circuito-6','03'],['bancoldex','06'],['cedenar-70','12'],['foro','13'],['loopay','10']];
+const tile=([id,s])=>`<button class="tile" type="button" data-id="${id}"><div class="im"><img src="img/${id}-${s}.jpg" alt="${T[id].t}" loading="lazy"></div><span><b>${T[id].t}</b> — ${T[id].c}</span></button>`;
+$('r1').innerHTML=[...R1,...R1].map(tile).join('');
+$('r2').innerHTML=[...R2,...R2].map(tile).join('');
+$('chips').innerHTML=C.map(c=>`<button class="pill" type="button" data-id="${c.id}">${c.t}</button>`).join('');
+
+/* services */
+const IRI='linear-gradient(150deg,#ff9fd2,#ffc7a3 30%,#9ff0e6 60%,#c9a6ff)';
+const S=[['Concepto visual','Defino la atmósfera, la paleta, la composición, la tipografía y el estilo gráfico a partir del brief o la idea.'],
+ ['Identidad visual','Logotipo y sistema gráfico para que la marca se reconozca y se vea coherente en cada aplicación.'],
+ ['Coordinación de proyectos','Acompaño y guío cada proyecto para que todas las piezas mantengan una misma coherencia visual.'],
+ ['Identidad de eventos','Del concepto a invitaciones, escarapelas, pendones, pantallas y redes.'],
+ ['Contenido para redes','Líneas gráficas, posts y carruseles que hacen reconocible a la marca en el feed.'],
+ ['Presentaciones e impresos','Pitch decks, plegables, afiches e invitaciones que ordenan la información y cuentan una historia.']];
+const TX=[4,1,2,9,7,11];
+$('hang').innerHTML=S.map(([h,p],i)=>`<div class="card" style="--m:${[46,70,82,78,64,40][i]}px;--d:${2.6+i*.35}s;--a:${1.6+(i%3)*.7}deg"><div class="in"><div class="tx" style="background-image:url(tex/t${TX[i]}.jpg)"></div><div class="bd"><div><h3>${h}</h3><p>${p}</p></div><small>0${i+1}</small></div></div></div>`).join('');
+
+/* logos */
+const LG=[['own','Grisales','Marca personal','#000'],['logos/vallejo.png','Vallejo Hermanos','Ingeniería eléctrica','#004c84'],['logos/moobuz.png','Moobuz','Ropa infantil','#1f3253'],['logos/c70.png','CEDENAR 70 años','Logo conmemorativo','#fff'],['logos/cuidador.png','Cuidado al Cuidador','Escuela de cuidadores · ICN','#fff'],['logos/foro.png','II Foro Transición Energética Justa','Identidad de evento','#f3efe3']];
+$('lgrid').innerHTML=LG.map(([src,n,c,b])=>`<figure class="lg"><div class="b" style="--b:${b};${b==='#000'?'border:1px solid #2a2a2c':''}">${src==='own'?'<svg viewBox="0 0 1640 700" aria-label="Logo Grisales" style="color:#fff"><use href="#lg-g"/><use href="#lg-r"/></svg>':`<img src="${src}" alt="Logo ${n}" loading="lazy">`}</div><figcaption><b>${n}</b>${c}</figcaption></figure>`).join('');
+
+/* social arc */
+const SC=[['icnsoc-esperanza','ICN'],['icnsoc-abc','ICN'],['icnsoc-martes','ICN'],['icnsoc-vacante','ICN'],['vh-claudia','Vallejo Hermanos'],['hsp-donante-post','Hospital San Pedro'],['vh-renovables','Vallejo Hermanos'],['vh-story','Vallejo Hermanos'],['hsp-bacteriologo','Hospital San Pedro'],['vh-beneficios','Vallejo Hermanos'],['hsp-mujer','Hospital San Pedro'],['vh-vacante','Vallejo Hermanos'],['hsp-historiador','Hospital San Pedro'],['social-01','Vallejo Hermanos'],['social-08','Bancoldex'],['social-02','Vallejo Hermanos'],['social-09','Bancoldex'],['social-03','Vallejo Hermanos'],['social-10','Bancoldex'],['social-05','Vallejo Hermanos'],['social-11','Bancoldex'],['social-06','Vallejo Hermanos'],['social-12','Bancoldex'],['social-07','Vallejo Hermanos'],['social-04','Vallejo Hermanos']];
+const arc=$('arc');arc.innerHTML=SC.map(([f,b])=>`<figure class="post"><img src="img/${f}.jpg" alt="Publicación para ${b}" loading="lazy"><figcaption>${b}</figcaption></figure>`).join('');
+const posts=[...arc.children];
+const bend=()=>{const c=arc.scrollLeft+arc.clientWidth/2;for(const p of posts){const m=p.offsetLeft+p.offsetWidth/2,d=(m-c)/arc.clientWidth;p.style.transform=RM?'':`translateY(${Math.abs(d)*d*0+d*d*160}px) rotate(${d*14}deg)`}};
+arc.addEventListener('scroll',()=>requestAnimationFrame(bend),{passive:true});addEventListener('resize',bend);
+const stepArc=k=>arc.scrollBy({left:k*(posts[0].offsetWidth+20),behavior:'smooth'});
+$('ap').addEventListener('click',()=>stepArc(-1));$('an').addEventListener('click',()=>stepArc(1));
+arc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();stepArc(1)}if(e.key==='ArrowLeft'){e.preventDefault();stepArc(-1)}});
+requestAnimationFrame(()=>{arc.scrollLeft=(arc.scrollWidth-arc.clientWidth)/2;bend()});
+
+/* viewer */
+const V=$('viewer');let cur=-1,last=null;
+const show=id=>{const i=C.findIndex(c=>c.id===id);if(i<0)return;cur=i;const c=C[i],nx=C[(i+1)%C.length];
+ $('vb').textContent=c.t;$('vk').textContent=c.k;$('vt').textContent=c.h;
+ $('vd').innerHTML=c.d.map(p=>`<p>${p}</p>`).join('');
+ $('vm').innerHTML=c.m.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ $('vs').innerHTML=Array.from({length:c.n},(_,k)=>{const z=c.sz?c.sz[k]:[16,9];const sq=z[0]===1;return `<img src="img/${c.id}-${pad(k+1)}.jpg" alt="${c.t}, lámina ${k+1} de ${c.n}" width="${z[0]*100}" height="${z[1]*100}" loading="${k<2?'eager':'lazy'}"${sq?' class="sq"':''}>`}).join('');
+ $('vn2').textContent=`Siguiente caso: ${nx.t} →`;
+ if(!V.classList.contains('on')){last=document.activeElement;V.classList.add('on');document.body.style.overflow='hidden'}
+ V.scrollTop=0;$('vx').focus({preventScroll:true})};
+const go=id=>{if(location.hash==='#'+id)show(id);else location.hash=id};
+const close=()=>{V.classList.remove('on');document.body.style.overflow='';try{last&&last.focus({preventScroll:true})}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)go(b.dataset.id)});
+$('vx').addEventListener('click',()=>{close();history.replaceState(null,'',location.pathname+location.search)});
+$('vn').addEventListener('click',()=>go(C[(cur+1)%C.length].id));
+$('vn2').addEventListener('click',()=>go(C[(cur+1)%C.length].id));
+$('vp').addEventListener('click',()=>go(C[(cur-1+C.length)%C.length].id));
+$('vtop').addEventListener('click',()=>V.scrollTo({top:0,behavior:'smooth'}));
+document.addEventListener('keydown',e=>{if(!V.classList.contains('on'))return;if(e.key==='Escape')$('vx').click();else if(e.key==='ArrowRight')$('vn').click();else if(e.key==='ArrowLeft')$('vp').click()});
+const route=()=>{const h=location.hash.slice(1);if(T[h]){start();show(h)}else if(V.classList.contains('on'))close()};
+addEventListener('hashchange',route);route();
+
+/* contact */
+const msg=()=>`Hola Luna,\n\nSoy ${$('fn').value.trim()||'—'}${$('fb').value.trim()?' de '+$('fb').value.trim():''}. Estoy buscando: ${$('fs').value}.\n\n${$('fm').value.trim()}\n\nMi correo: ${$('fe').value.trim()}`;
+$('form').addEventListener('submit',e=>{e.preventDefault();
+  if(!$('fn').value.trim()||!$('fe').value.includes('@')){$('fok').textContent='Escribe tu nombre y un correo válido.';return}
+  location.href='mailto:lunagrisales0525@gmail.com?subject='+encodeURIComponent('Proyecto: '+$('fs').value)+'&body='+encodeURIComponent(msg());
+  $('fok').textContent='Se abrirá tu correo con el mensaje listo. Si no abre, usa “Copiar mensaje” y envíalo a lunagrisales0525@gmail.com.'});
+$('fc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg());$('fok').textContent='Mensaje copiado. Pégalo en un correo a lunagrisales0525@gmail.com.'}catch(e){$('fok').textContent='No se pudo copiar; escribe directamente a lunagrisales0525@gmail.com.'}});
+}
+</script>
+</body>
+</html>
