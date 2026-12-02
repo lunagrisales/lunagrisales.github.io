@@ -111,6 +111,14 @@ nav .pill{min-height:38px;padding:0 16px;font-size:13px}
 .tile span{display:block;font-size:13px;margin-top:10px;color:var(--mut)}
 .tile b{color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.cgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:34px 22px;margin-top:44px}
+.case{all:unset;cursor:pointer;display:block}
+.case .im{aspect-ratio:1616/1264;border-radius:12px;overflow:hidden;background:var(--bg2)}
+.case img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.case:hover img,.case:focus-visible img{transform:scale(1.05)}
+.case:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:12px}
+.case b{display:block;font-weight:500;margin-top:14px;color:#fff}
+.case span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
 /* social: carousels */
 .soc{position:relative;overflow:hidden;background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.6)),url(tex/t9.jpg) center/cover}
 .soc .head p{color:#e8e6ee}
@@ -149,7 +157,7 @@ nav .pill{min-height:38px;padding:0 16px;font-size:13px}
 .lb img{max-width:min(100%,1400px);max-height:88vh;width:auto;height:auto;border-radius:8px}
 .lb button{position:absolute;top:16px;right:16px}
 /* logos */
-.lgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.lgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 @media(max-width:1100px){.lgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lg .b{aspect-ratio:16/10!important}
 @media(max-width:700px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -267,10 +275,9 @@ footer .logo{height:34px;width:auto;color:#fff}
 </section>
 
 <section class="band" id="casos" aria-labelledby="ct">
-  <div class="wrap head"><h2 id="ct">Casos</h2><p>Del concepto a cada pieza aplicada. Toca cualquier imagen para ver el caso completo.</p></div>
-  <div class="mq"><div class="row" id="r1" style="--t:70s"></div></div>
-  <div class="mq" style="margin-top:14px"><div class="row rev" id="r2" style="--t:80s"></div></div>
-  <div class="wrap chips" id="chips"></div>
+  <div class="wrap head"><h2 id="ct">Casos</h2><p>Del concepto a cada pieza aplicada. Toca un proyecto para ver el caso completo.</p></div>
+  <div class="mq"><div class="row rev" id="r2" style="--t:90s"></div></div>
+  <div class="wrap cgrid2" id="cg2"></div>
 </section>
 
 
@@ -300,7 +307,7 @@ footer .logo{height:34px;width:auto;color:#fff}
     <div>
       <p class="lab">Perfil</p>
       <h2 id="pt">Identidad, coherencia y <span class="iri">una historia</span> que contar.</h2>
-      <p>Soy diseñadora gráfica y directora creativa independiente. Trabajo por proyecto con empresas, instituciones y marcas: he creado identidades y comunicación para CEDENAR, la Fundación Hospital San Pedro, el Instituto Cancerológico de Nariño, Vallejo Hermanos, Avícola de Nariño y Moobuz, y piezas para Loopay, Bancoldex y ADL Drywall.</p>
+      <p>Soy diseñadora gráfica y directora creativa independiente. Trabajo por proyecto con empresas, instituciones y marcas: he creado identidades y comunicación para CEDENAR, la Fundación Hospital San Pedro, el Instituto Cancerológico de Nariño, Vallejo Hermanos, Avícola de Nariño, el pintor Juan Callejas, el abogado Diego Pedreros, Morión y Moobuz, y piezas para Fondo Mujer, Loopay, Bancoldex y ADL Drywall.</p>
       <p>Me interesa que cada pieza tenga una razón: entender el problema, ordenar la marca y contarla con calidez. La inteligencia artificial es para mí una herramienta de apoyo: me ayuda a sistematizar procesos, agilizar cronogramas y crear imágenes de referencia.</p>
     </div>
     <div class="cols">
@@ -377,7 +384,7 @@ const C=[
  {id:'moobuz',n:10,t:'Moobuz',c:'Identidad de marca',k:'Identidad de marca · Ropa infantil',h:'Una marca tan suave como su tela',
   d:['Moobuz fabrica y confecciona ropa para niños y niñas de diferentes edades; su diferencia está en la suavidad y la buena calidad de la tela, y eso debía sentirse en la marca.','El logotipo parte de la tipografía Soft Cantle, que evoca la suavidad del sonido “buz”. El símbolo, de formas redondeadas y enlazadas, forma una luna y transmite comodidad, reflejando los valores de la marca: amor, cuidado, comodidad, sencillez y suavidad.'],
   m:[['Cliente','Moobuz'],['Rol','Diseño de identidad visual'],['Entregables','Logotipo, patrón, aplicaciones y mockups']],sz:[[1600,1236],[1600,427],[1600,808],[1600,1008],[1600,1067],[1600,960],[1600,808],[1600,1027],[1600,1067],[1600,939]]},
- {id:'hospital',n:7,t:'Fundación Hospital San Pedro',c:'Campañas y contenido en salud',k:'Campañas de salud · Contenido para redes · 2022',h:'Cada gota cuenta',
+ {id:'hospital',n:6,t:'Fundación Hospital San Pedro',c:'Campañas y contenido en salud',k:'Campañas de salud · Contenido para redes · 2022',h:'Cada gota cuenta',
   d:['Para la Fundación Hospital San Pedro, en Pasto, diseñé campañas y contenido para redes con un mismo cuidado: comunicar temas de salud de forma cercana, clara y humana.','La campaña “Cada gota cuenta”, junto a la red de donantes Salvavidas, convierte una bolsa de sangre en el soporte del mensaje, con un lettering que dibuja la gota y el corazón. También diseñé el afiche de donación de órganos de la primera Unidad de Trasplantes de Nariño y las piezas para fechas como el Día de la Mujer y los días del bacteriólogo y del historiador.'],
   m:[['Cliente','Fundación Hospital San Pedro · Pasto'],['Rol','Diseño gráfico y contenido para redes'],['Entregables','Campaña de donación, afiche, propuesta de logotipo, banners y posts']]},
  {id:'icn',n:12,t:'Instituto Cancerológico de Nariño',c:'Comunicación en salud',k:'Comunicación en salud e identidad de eventos · 2023–2024',h:'Comunicación que acompaña',
@@ -393,6 +400,23 @@ const C=[
 C.push({id:'avicola',n:7,t:'Avícola de Nariño',c:'Identidad y publicidad',k:'Identidad visual · Personaje · Publicidad · 2020',h:'Una marca 100% nariñense',
   d:['Para Avícola de Nariño diseñé el logotipo y su personaje: un gallo que camina con sombrero, construido con formas planas y colores cálidos. El arco amarillo y el verde evocan el sol y el campo de la región.','Con esa identidad hice la publicidad de 2020, en plena cuarentena: piezas para redes de domicilios, ofertas, un sorteo y una campaña de apoyo al adulto mayor, además de material para el punto de venta. El rojo, el amarillo y el verde, los círculos y la misma tipografía mantienen todo reconocible.'],
   m:[['Cliente','Avícola de Nariño'],['Rol','Diseño de identidad visual y publicidad'],['Año','2020']],sz:[[16,9],[16,9],[1,1],[1,1],[1,1],[1,1],[16,9]]});
+C.push(
+ {id:'pedreros',n:3,t:'Diego Pedreros Ovalle',c:'Identidad para abogado',k:'Identidad visual · Marca personal · 2023',h:'Justicia con nombre propio',
+  d:['Para el abogado Diego Fernando Pedreros Ovalle, especialista en propiedad intelectual, investigador criminal y conciliador, diseñé una identidad personal sobria y con autoridad.','El monograma une sus iniciales, D y P, dentro de una balanza, el símbolo de la justicia, y lo corona su lema "God first then justice". Una tipografía clásica con serifa y las versiones en positivo y negativo le permiten funcionar en papelería, señalización y medios digitales.'],
+  m:[['Cliente','Diego Fernando Pedreros Ovalle · Abogado'],['Rol','Diseño de identidad visual'],['Año','2023']],sz:[[3,2],[1,1],[1,1]]},
+ {id:'callejas',n:12,t:'Juan Callejas',c:'Marca personal de artista',k:'Marca personal · Catálogo editorial',h:'La firma de un pintor',
+  d:['Juan Callejas es un pintor colombiano con exposiciones en Cali, Madrid y Doha. Para su marca personal partí de su propia firma, convertida en logotipo, y diseñé un catálogo editorial en inglés que presenta su trayectoria, sus exposiciones y su obra a un público internacional.','El catálogo alterna fotografías a sangre de sus pinturas y montajes con bloques de texto sobre negro y blanco, para que la obra sea siempre la protagonista. Cierra con su firma y sus datos de contacto.'],
+  m:[['Cliente','Juan Callejas · Artista plástico'],['Rol','Marca personal y diseño editorial'],['Entregables','Logotipo y catálogo de 16 páginas']],sz:Array(12).fill([842,595])},
+ {id:'morion',n:6,t:'Morión',c:'Marca de esencias para el hogar',k:'Creación de marca · Propuestas de logotipo',h:'Tu hogar, tu esencia',
+  d:['Morión es una marca de esencias para el hogar. Creé su identidad con el lema "Tu hogar, tu esencia" y la acompañé de una ilustración botánica de hojas y flores que evoca aromas naturales.','Presenté tres rutas tipográficas, una serifa expresiva con cinta naranja, una caligrafía manual y una versión clásica en mayúsculas, cada una sobre dos fondos, verde petróleo y café, para elegir la personalidad de la marca.'],
+  m:[['Cliente','Morión'],['Rol','Creación de marca e identidad visual'],['Entregables','Propuestas de logotipo e ilustración']],sz:Array(6).fill([1458,960])},
+ {id:'fondo-mujer',n:9,t:'Fondo Mujer Libre y Productiva',c:'Plantilla de presentación',k:'Diseño de presentación · Plantilla',h:'Mujeres que cuentan su historia',
+  d:['Diseñé una plantilla de presentación para Fondo Mujer Libre y Productiva. El sistema pone en primer plano retratos de mujeres y los combina con formas orgánicas, flores ilustradas y ondas en los colores de la marca.','La plantilla incluye portada, diapositivas de título, contenido con texto e imágenes, galerías de fotos y cierres, para armar presentaciones coherentes sin empezar de cero.'],
+  m:[['Cliente','Fondo Mujer Libre y Productiva'],['Rol','Diseño de presentación'],['Entregables','Plantilla de 11 diapositivas']]},
+ {id:'deporte',n:5,t:'Deporte con Principios',c:'Ilustración y material educativo',k:'Ilustración · Lettering · Material educativo · 2022',h:'Valores que se juegan en equipo',
+  d:['Deporte con Principios es un proyecto que cuenta con el apoyo de la Cooperación Alemana (GIZ) y la Universidad CESMAG. Diseñé su línea gráfica ilustrada: un lettering juguetón y un mundo de personajes, árboles, edificios y balones en colores alegres.','Con ese universo hice las portadas y la maleta del proyecto, además de piezas horizontales para presentar sus contenidos.'],
+  m:[['Proyecto','Deporte con Principios'],['Aliados','Cooperación Alemana (GIZ) · Universidad CESMAG'],['Rol','Ilustración y diseño gráfico'],['Año','2022']],sz:[[5552,3662],[3,2],[2,3],[2,3],[5552,3662]]});
+{const O=['cedenar','icn','hospital','vallejo','avicola','cedenar-70','foro','callejas','pedreros','morion','fondo-mujer','deporte','moobuz','loopay','circuito-6','bancoldex','cooltra'];C.sort((a,b)=>O.indexOf(a.id)-O.indexOf(b.id))}
 const $=id=>document.getElementById(id);
 const pad=i=>String(i).padStart(2,'0');
 const T=Object.fromEntries(C.map(c=>[c.id,c]));
@@ -422,7 +446,7 @@ $('skip').addEventListener('click',start);
 setTimeout(start,RM?0:4500);
 
 /* tunnel */
-const F=[['cedenar-70','cover'],['foro','06'],['loopay','08'],['circuito-6','03'],['bancoldex','05'],['cedenar-70','04'],['foro','cover'],['loopay','cover'],['circuito-6','09'],['bancoldex','cover'],['cedenar-70','12'],['foro','13'],['loopay','11'],['circuito-6','cover'],['bancoldex','07'],['cedenar-70','07'],['foro','03'],['loopay','04'],['vallejo','cover'],['moobuz','cover'],['hospital','cover'],['hospital','02'],['cedenar','cover'],['avicola','cover'],['cedenar','07'],['cooltra','cover'],['icn','cover'],['cooltra','09'],['icn','05'],['vallejo','05'],['moobuz','05']];
+const F=[['cedenar-70','cover'],['foro','06'],['loopay','08'],['circuito-6','03'],['bancoldex','05'],['cedenar-70','04'],['foro','cover'],['loopay','cover'],['circuito-6','09'],['bancoldex','cover'],['cedenar-70','12'],['foro','13'],['loopay','11'],['circuito-6','cover'],['bancoldex','07'],['cedenar-70','07'],['foro','03'],['loopay','04'],['vallejo','cover'],['moobuz','cover'],['hospital','cover'],['hospital','02'],['cedenar','cover'],['avicola','cover'],['cedenar','07'],['callejas','cover'],['pedreros','cover'],['cooltra','cover'],['icn','cover'],['cooltra','09'],['icn','05'],['vallejo','05'],['moobuz','05']];
 const W=$('world'),N=F.length,DEPTH=3600;
 const fl=F.map(([id,s],i)=>{
   const a=i*2.399+.6,r=0.48+((i*37)%10)/24;
@@ -459,11 +483,11 @@ const lit=()=>{const r=mani.getBoundingClientRect();const p=Math.min(1,Math.max(
 addEventListener('scroll',()=>requestAnimationFrame(lit),{passive:true});lit();
 
 /* marquee */
-const R1=C.map(c=>[c.id,'cover']),R2=[['cedenar','08'],['avicola','03'],['cedenar-70','04'],['cooltra','10'],['icn','01'],['hospital','01'],['moobuz','01'],['foro','06'],['vallejo','01'],['loopay','08'],['moobuz','05'],['circuito-6','03'],['bancoldex','06'],['cedenar-70','12'],['foro','13'],['loopay','10']];
+const R1=C.map(c=>[c.id,'cover']),R2=[['cedenar','08'],['avicola','03'],['callejas','03'],['deporte','01'],['fondo-mujer','02'],['morion','01'],['cedenar-70','04'],['cooltra','10'],['icn','01'],['hospital','01'],['moobuz','01'],['foro','06'],['vallejo','01'],['loopay','08'],['moobuz','05'],['circuito-6','03'],['bancoldex','06'],['cedenar-70','12'],['foro','13'],['loopay','10']];
 const tile=([id,s])=>`<button class="tile" type="button" data-id="${id}"><div class="im"><img src="img/${id}-${s}.jpg" alt="${T[id].t}" loading="lazy"></div><span><b>${T[id].t}</b> — ${T[id].c}</span></button>`;
-$('r1').innerHTML=[...R1,...R1].map(tile).join('');
+
 $('r2').innerHTML=[...R2,...R2].map(tile).join('');
-$('chips').innerHTML=C.map(c=>`<button class="pill" type="button" data-id="${c.id}">${c.t}</button>`).join('');
+$('cg2').innerHTML=C.map(c=>`<button class="case" type="button" data-id="${c.id}"><div class="im"><img src="img/${c.id}-cover.jpg" alt="${c.t}" loading="lazy"></div><b>${c.t}</b><span>${c.c}</span></button>`).join('');
 
 /* services */
 const IRI='linear-gradient(150deg,#ff9fd2,#ffc7a3 30%,#9ff0e6 60%,#c9a6ff)';
@@ -477,7 +501,7 @@ const TX=[4,1,2,9,7,11];
 $('hang').innerHTML=S.map(([h,p],i)=>`<div class="card" style="--m:${[46,70,82,78,64,40][i]}px;--d:${2.6+i*.35}s;--a:${1.6+(i%3)*.7}deg"><div class="in"><div class="tx" style="background-image:url(tex/t${TX[i]}.jpg)"></div><div class="bd"><div><h3>${h}</h3><p>${p}</p></div><small>0${i+1}</small></div></div></div>`).join('');
 
 /* logos */
-const LG=[['own','Grisales','Marca personal','#000'],['logos/cedenar.png','CEDENAR','Rediseño de identidad','#0070C7'],['logos/vallejo.png','Vallejo Hermanos','Ingeniería eléctrica','#004c84'],['logos/moobuz.png','Moobuz','Ropa infantil','#1f3253'],['logos/c70.png','CEDENAR 70 años','Logo conmemorativo','#fff'],['logos/cuidador.png','Cuidado al Cuidador','Escuela de cuidadores · ICN','#fff'],['logos/foro.png','II Foro Transición Energética Justa','Identidad de evento','#f3efe3'],['logos/avicola.png','Avícola de Nariño','Identidad y personaje','#fff'],['logos/cmce.png','CMCE','Carlos Mario Casanova E.','#000'],['logos/opalo.png','Opalo','Logotipo','#fff']];
+const LG=[['own','Grisales','Marca personal','#000'],['logos/cedenar.png','CEDENAR','Rediseño de identidad','#0070C7'],['logos/vallejo.png','Vallejo Hermanos','Ingeniería eléctrica','#004c84'],['logos/moobuz.png','Moobuz','Ropa infantil','#1f3253'],['logos/c70.png','CEDENAR 70 años','Logo conmemorativo','#fff'],['logos/cuidador.png','Cuidado al Cuidador','Escuela de cuidadores · ICN','#fff'],['logos/foro.png','II Foro Transición Energética Justa','Identidad de evento','#f3efe3'],['logos/avicola.png','Avícola de Nariño','Identidad y personaje','#fff'],['logos/pedreros.png','Diego Pedreros Ovalle','Abogado','#fff'],['logos/callejas.png','Juan Callejas','Firma de artista','#000'],['logos/cmce.png','CMCE','Carlos Mario Casanova E.','#000'],['logos/opalo.png','Opalo','Logotipo','#fff']];
 $('lgrid').innerHTML=LG.map(([src,n,c,b])=>`<figure class="lg"><div class="b" style="--b:${b};${b==='#000'?'border:1px solid #2a2a2c':''}">${src==='own'?'<svg viewBox="0 0 1640 700" aria-label="Logo Grisales" style="color:#fff"><use href="#lg-g"/><use href="#lg-r"/></svg>':`<img src="${src}" alt="Logo ${n}" loading="lazy">`}</div><figcaption><b>${n}</b>${c}</figcaption></figure>`).join('');
 
 /* lightbox */
@@ -493,8 +517,7 @@ const FEED=[
  {b:'CEDENAR',c:'#0070c7',k:'Carrusel · Día de la Tierra',t:'Biodiversidad y cambio climático en cifras, para el 22 de abril.',s:['cdn-tierra-1','cdn-tierra-2','cdn-tierra-3','cdn-tierra-4','cdn-tierra-5']},
  {b:'Bancoldex',c:'#1f2a6b',r:'4/5',k:'Posts · Ciclo de webinars',t:'Una pieza por tema, cada una con su color.',s:['social-08','social-09','social-10','social-11','social-12']},
  {b:'ICN',c:'#163f8c',r:'4/5',k:'Posts',t:'Semana de la Esperanza, cáncer de mama y convocatorias.',s:['icnsoc-esperanza','icnsoc-martes','icnsoc-abc','icnsoc-vacante']},
- {b:'CEDENAR',c:'#0070c7',k:'Posts · Servicio al usuario',t:'Factura, canales de atención y pago en línea.',s:['cdn-factura','cdn-canales','cdn-pago']},
- {b:'Hospital San Pedro',c:'#9b1239',k:'Posts',t:'Donación de sangre y fechas especiales.',s:['hsp-donante-post','hsp-mujer','hsp-bacteriologo','hsp-historiador']},
+ {b:'CEDENAR',c:'#0070c7',k:'Posts · Servicio al usuario',t:'Pago en línea, canales de atención y cómo leer tu factura.',s:['cdn-pago','cdn-canales','cdn-factura']},
  {b:'Vallejo Hermanos',c:'#004c84',k:'Carrusel · Transición energética',t:'Para nuestros líderes, la transición energética es…',s:['vallejo-08','vallejo-09','vallejo-10']},
  {b:'Avícola de Nariño',c:'#e30613',k:'Posts · Cuarentena 2020',t:'Domicilios, ofertas, un sorteo y apoyo al adulto mayor.',s:['avicola-03','avicola-04','avicola-05','avicola-06']},
  {b:'Vallejo Hermanos',c:'#004c84',k:'Posts',t:'Testimonios, energía solar y vacantes con Otto.',s:['vh-claudia','vh-renovables','vh-beneficios','vh-vacante','vh-story']}];
