@@ -168,6 +168,40 @@ nav .pill{min-height:38px;padding:0 16px;font-size:13px}
 .lg:hover img,.lg:hover svg{transform:scale(1.06)}
 .lg figcaption{font-size:13px;color:var(--mut);margin-top:10px}
 .lg figcaption b{color:#fff;display:block}
+/* logo modal */
+.lg{cursor:pointer}
+.lg:focus-visible .b{outline:2px solid #fff;outline-offset:3px}
+.lg figcaption b::after{content:" →";opacity:0;transition:opacity .3s}
+.lg:hover figcaption b::after{opacity:1}
+.lm{position:fixed;inset:0;z-index:95;background:#000;display:none;overflow-y:auto;padding:40px 20px}
+.lm.on{display:block}
+.lmw{max-width:1100px;margin:0 auto;background:#0e0e0f;border:1px solid #262628;border-radius:18px;padding:48px clamp(22px,5vw,60px) 60px;position:relative}
+#lmx{position:absolute;top:18px;right:18px}
+.lmw .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.lmw h3{font-weight:300;font-size:clamp(30px,4vw,48px);margin:10px 0 14px}
+.lmw .ld{color:#d8d7dc;max-width:46em;line-height:1.7;margin:0}
+.lmw h4{font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:44px 0 16px}
+.lhero{margin-top:30px;border-radius:14px;aspect-ratio:16/7;display:grid;place-items:center}
+.lhero img,.lhero svg{max-width:52%;max-height:62%;width:auto;height:auto}.lhero svg{width:52%}
+.lver{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.lver figure,.lapp figure{margin:0}
+.lver div{aspect-ratio:4/3;border-radius:10px;display:grid;place-items:center;border:1px solid #262628}
+.lver img,.lver svg{max-width:64%;max-height:58%;width:auto;height:auto}.lver svg{width:64%}
+.lver figcaption,.lapp figcaption{font-size:12px;color:var(--mut);margin-top:8px}
+.lapp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.lapp>figure>div{aspect-ratio:4/3;border-radius:10px;overflow:hidden;position:relative}
+.mk-card{background:linear-gradient(150deg,#d9d4cb,#bdb5a8)}
+.mk-card .c1,.mk-card .c2{position:absolute;width:62%;aspect-ratio:1.75;border-radius:6px;display:grid;place-items:center;box-shadow:0 14px 30px rgb(0 0 0/.3)}
+.mk-card .c1{left:8%;top:14%;transform:rotate(-7deg)}
+.mk-card .c2{right:7%;bottom:12%;background:#fff;transform:rotate(5deg);grid-template-columns:auto;align-content:center;gap:6px}
+.mk-card img,.mk-card svg{max-width:62%;max-height:52%;width:auto;height:auto}.mk-card svg{width:62%}
+.mk-card .c2 img,.mk-card .c2 svg{max-height:38%;max-width:44%}.mk-card .c2 svg{width:44%}
+.mk-card .c2 span{font-size:10px;color:#333;letter-spacing:.06em;text-align:center}
+.mk-av{background:#f4f4f6;display:flex;align-items:center;gap:6%;padding:0 9%}
+.mk-av .av{width:38%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none;box-shadow:0 0 0 4px #fff,0 0 0 6px #e1306c}
+.mk-av .av img,.mk-av .av svg{max-width:66%;max-height:56%;width:auto;height:auto}.mk-av .av svg{width:66%}
+.mk-av .avt{flex:1;color:#111;font-size:14px}.mk-av .avt i{display:block;height:8px;border-radius:4px;background:#dcdce0;margin-top:10px}.mk-av .avt i+i{width:60%}
+.ph img{width:100%;height:100%;object-fit:cover}
 /* services */
 .svc{background:var(--bg2);overflow:hidden;position:relative}
 .line{position:relative;height:clamp(400px,40vw,460px);margin-top:20px}
@@ -349,6 +383,8 @@ footer .logo{height:34px;width:auto;color:#fff}
   <div class="wrap"><footer><svg class="logo" viewBox="0 0 1640 700" aria-label="Grisales"><use href="#lg-g"/><use href="#lg-r"/></svg><span>Dirección creativa y diseño gráfico · © 2026</span></footer></div>
 </section>
 
+<div class="lm" id="lm" role="dialog" aria-modal="true" aria-label="Detalle del logo"><div class="lmw"><button class="pill" id="lmx" type="button">Cerrar</button><div id="lmb"></div></div></div>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><img id="lbi" alt=""><button class="pill solid" id="lbx" type="button">Cerrar</button></div>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vt">
@@ -378,16 +414,16 @@ const C=[
  {id:'circuito-6',n:10,t:'Circuito 6 · ADL Drywall',c:'Modelo comercial',k:'Modelo comercial · Presentación y plegable',h:'Apoyo gráfico para la fuerza comercial',
   d:['ADL Drywall necesitaba explicarle a su equipo el Circuito 6, su modelo de venta en el canal de distribución, organizado en seis fases: preparación, conexión, negociación, ejecución, cierre y análisis.','Diseñé una presentación y un plegable que convierten ese proceso en una pista con forma de 6: cada fase es una bandera numerada y el asesor avanza de una etapa a la siguiente, así el proceso se entiende como un camino y no como una lista de tareas.'],
   m:[['Cliente','ADL Drywall'],['Rol','Diseño gráfico'],['Entregables','Presentación (8 láminas) · Plegable tríptico']]},
- {id:'vallejo',n:10,t:'Vallejo Hermanos Ingenieros',c:'Fortalecimiento de marca',k:'Fortalecimiento de marca · Sistema de identidad visual · 2024',h:'Coherencia para una marca con historia',
-  d:['Vallejo Hermanos es una empresa de ingeniería nariñense con más de 30 años de trayectoria en soluciones eléctricas y energéticas, entre ellas energía solar. La marca operaba con piezas sueltas y sin criterio unificado: el reto no era crear una marca nueva, sino darle coherencia y profesionalismo a una que ya tenía historia.','El proyecto abarcó manual de identidad visual, portafolio de servicios, redes sociales y su primera página web, además de consultoría y capacitación al equipo interno. Como parte del sistema nació Otto, un personaje que le da a la marca un rostro cercano.'],
-  m:[['Cliente','Vallejo Hermanos Ingenieros S.A.S.'],['Rol','Dirección de arte, diseño de marca y web · Consultoría de marca'],['Año','2024']],sz:[[16,9],[16,9],[16,9],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1]]},
+ {id:'vallejo',n:10,t:'Vallejo Hermanos Ingenieros',c:'Identidad visual y dirección de marca',k:'Ajuste de logotipo · Identidad visual · Dirección de marca · 2024',h:'Coherencia para una marca con historia',
+  d:['Vallejo Hermanos es una empresa de ingeniería nariñense con más de 30 años de trayectoria en soluciones eléctricas y energéticas, entre ellas energía solar. La marca operaba con piezas sueltas y sin criterio unificado: el reto no era crear una marca nueva, sino darle coherencia y profesionalismo a una que ya tenía historia.','El logotipo ya existía: le hice ajustes y, a partir de él, le di identidad visual a todo, con manual de identidad, portafolio de servicios, redes sociales y su primera página web. También direccioné y capacité al equipo interno para que la empresa se maneje con esa identidad por su cuenta, sin necesidad de que yo esté ahí. Como parte del sistema nació Otto, un personaje que le da a la marca un rostro cercano.'],
+  m:[['Cliente','Vallejo Hermanos Ingenieros S.A.S.'],['Rol','Ajuste de logotipo, identidad visual, diseño web y dirección de marca'],['Año','2024']],sz:[[16,9],[16,9],[16,9],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1],[1,1]]},
  {id:'moobuz',n:10,t:'Moobuz',c:'Identidad de marca',k:'Identidad de marca · Ropa infantil',h:'Una marca tan suave como su tela',
   d:['Moobuz fabrica y confecciona ropa para niños y niñas de diferentes edades; su diferencia está en la suavidad y la buena calidad de la tela, y eso debía sentirse en la marca.','El logotipo parte de la tipografía Soft Cantle, que evoca la suavidad del sonido “buz”. El símbolo, de formas redondeadas y enlazadas, forma una luna y transmite comodidad, reflejando los valores de la marca: amor, cuidado, comodidad, sencillez y suavidad.'],
   m:[['Cliente','Moobuz'],['Rol','Diseño de identidad visual'],['Entregables','Logotipo, patrón, aplicaciones y mockups']],sz:[[1600,1236],[1600,427],[1600,808],[1600,1008],[1600,1067],[1600,960],[1600,808],[1600,1027],[1600,1067],[1600,939]]},
- {id:'hospital',n:6,t:'Fundación Hospital San Pedro',c:'Campañas y contenido en salud',k:'Campañas de salud · Contenido para redes · 2022',h:'Cada gota cuenta',
+ {id:'hospital',n:6,t:'Fundación Hospital San Pedro',c:'Campañas y contenido en salud',k:'Campañas de salud · Contenido para redes · Pasto · 2022',h:'Comunicación en salud para la Fundación Hospital San Pedro',
   d:['Para la Fundación Hospital San Pedro, en Pasto, diseñé campañas y contenido para redes con un mismo cuidado: comunicar temas de salud de forma cercana, clara y humana.','La campaña “Cada gota cuenta”, junto a la red de donantes Salvavidas, convierte una bolsa de sangre en el soporte del mensaje, con un lettering que dibuja la gota y el corazón. También diseñé el afiche de donación de órganos de la primera Unidad de Trasplantes de Nariño y las piezas para fechas como el Día de la Mujer y los días del bacteriólogo y del historiador.'],
   m:[['Cliente','Fundación Hospital San Pedro · Pasto'],['Rol','Diseño gráfico y contenido para redes'],['Entregables','Campaña de donación, afiche, propuesta de logotipo, banners y posts']]},
- {id:'icn',n:12,t:'Instituto Cancerológico de Nariño',c:'Comunicación en salud',k:'Comunicación en salud e identidad de eventos · 2023–2024',h:'Comunicación que acompaña',
+ {id:'icn',n:12,t:'Instituto Cancerológico de Nariño',c:'Comunicación en salud',k:'Comunicación en salud e identidad de eventos · Pasto · 2023–2024',h:'Comunicación que acompaña en el Instituto Cancerológico de Nariño',
   d:['Para el Instituto Cancerológico de Nariño (ICN), en Pasto, diseñé piezas de comunicación para pacientes, cuidadores y colaboradores, cuidando que la información médica se entendiera con claridad y se sintiera cercana.','El trabajo incluye la identidad de la 6ta Semana de la Esperanza, dedicada a la prevención del cáncer de mama (octubre de 2024), y de la Escuela de Cuidadores “Cuidando al cuidador”; guías sobre cáncer de mama, quimioterapia, radioterapia, braquiterapia y preparación para exámenes; la invitación a la entrega de la acreditación ICONTEC, protocolos, infografías y piezas de cultura institucional.'],
   m:[['Cliente','Instituto Cancerológico de Nariño · Pasto'],['Rol','Diseño gráfico y comunicación visual'],['Entregables','Identidad de evento y de programa, guías para pacientes, protocolos, infografías e invitaciones']]},
  {id:'cooltra',n:13,t:'Cooltra · Campaña exterior',c:'Dirección de arte de campaña',k:'Dirección de arte · Proyecto real ESDESIGN Barcelona · 2022',h:'En una Cooltra cuido el ambiente',
@@ -407,12 +443,12 @@ C.push(
  {id:'callejas',n:12,t:'Juan Callejas',c:'Marca personal de artista',k:'Marca personal · Catálogo editorial',h:'La firma de un pintor',
   d:['Juan Callejas es un pintor colombiano con exposiciones en Cali, Madrid y Doha. Para su marca personal partí de su propia firma, convertida en logotipo, y diseñé un catálogo editorial en inglés que presenta su trayectoria, sus exposiciones y su obra a un público internacional.','El catálogo alterna fotografías a sangre de sus pinturas y montajes con bloques de texto sobre negro y blanco, para que la obra sea siempre la protagonista. Cierra con su firma y sus datos de contacto.'],
   m:[['Cliente','Juan Callejas · Artista plástico'],['Rol','Marca personal y diseño editorial'],['Entregables','Logotipo y catálogo de 16 páginas']],sz:Array(12).fill([842,595])},
- {id:'ambar',n:8,t:'Ambar',c:'Marca de esencias para el hogar',k:'Identidad de marca · Aplicaciones · Etiquetas',h:'Tu hogar, tu esencia',
-  d:['Ambar es una marca de esencias para el hogar. Su logotipo es una caligrafía de trazos largos y curvas generosas, con una cinta naranja que lleva el lema de la marca, y lo acompaña una ilustración botánica de hojas y flores que evoca aromas naturales.','Presento el logotipo principal, sus versiones sobre los fondos de marca y la paleta de color, junto con aplicaciones que muestran cómo vive la marca: frascos gotero con las etiquetas de la línea de aceites esenciales, bolsa, tarjetas, perfil de redes sociales y las etiquetas listas para imprimir.'],
-  m:[['Cliente','Ambar · Esencias para el hogar'],['Rol','Creación de marca e identidad visual'],['Entregables','Logotipo, versiones, paleta, etiquetas y aplicaciones']]},
- {id:'zarama',n:4,t:'Fabio Zarama Márquez',c:'Identidad para ginecólogo',k:'Identidad visual · Portafolio de servicios',h:'Cuidado que acompaña cada etapa',
-  d:['Para el doctor Fabio Zarama Márquez, ginecólogo, diseñé una identidad visual delicada y profesional: una silueta femenina de línea, abrazada por un anillo rosa, junto a su nombre en una tipografía con serifa.','Con esa identidad hice su portafolio de servicios impreso, en formato carpeta y tríptico, con curvas en rosa y gris, la lista de servicios, un calendario de citas y sus datos de contacto.'],
-  m:[['Cliente','Dr. Fabio Zarama Márquez'],['Rol','Diseño de identidad visual y editorial'],['Entregables','Logotipo y portafolio de servicios impreso']],sz:[[1224,935],[1224,935],[1331,830],[1331,830]]},
+ {id:'ambar',n:6,t:'Ambar',c:'Marca de esencias para el hogar',k:'Identidad de marca · Aplicaciones · Etiquetas',h:'Tu hogar, tu esencia',
+  d:['Ambar es una marca de esencias para el hogar. Su logotipo es una caligrafía de trazos largos y curvas generosas, con una cinta naranja que lleva el lema de la marca, y lo acompaña una ilustración botánica de hojas y flores que evoca aromas naturales.','El manejo de marca reúne el logotipo principal, sus versiones sobre los fondos de marca y la paleta de color, junto con aplicaciones que muestran cómo vive la marca: bolsa, tarjetas de presentación y perfil de redes sociales.'],
+  m:[['Cliente','Ambar · Esencias para el hogar'],['Rol','Creación de marca e identidad visual'],['Entregables','Logotipo, versiones, paleta y aplicaciones']]},
+ {id:'zarama',n:4,t:'Fabio Zarama Márquez',c:'Unificación de identidad visual',k:'Ajuste de logotipo · Identidad visual · Portafolio de servicios',h:'Una misma identidad, del logo al portafolio',
+  d:['El doctor Fabio Zarama Márquez, ginecólogo, ya tenía logotipo: una silueta femenina de línea abrazada por un anillo rosa. Ajusté sus vectores y, a partir de él, unifiqué tipografías, fotografía y gráfica para que toda su comunicación se viera como una sola identidad.','Con ese sistema diseñé su portafolio de servicios impreso, en formato carpeta y tríptico, con curvas en rosa y gris, la lista de servicios, un calendario de citas y sus datos de contacto.'],
+  m:[['Cliente','Dr. Fabio Zarama Márquez'],['Rol','Ajuste de logotipo, unificación de identidad y diseño editorial'],['Entregables','Logotipo y portafolio de servicios impreso']],sz:[[1224,935],[1224,935],[1331,830],[1331,830]]},
  {id:'fondo-mujer',n:9,t:'Fondo Mujer Libre y Productiva',c:'Plantilla de presentación',k:'Diseño de presentación · Plantilla',h:'Mujeres que cuentan su historia',
   d:['Diseñé una plantilla de presentación para Fondo Mujer Libre y Productiva. El sistema pone en primer plano retratos de mujeres y los combina con formas orgánicas, flores ilustradas y ondas en los colores de la marca.','La plantilla incluye portada, diapositivas de título, contenido con texto e imágenes, galerías de fotos y cierres, para armar presentaciones coherentes sin empezar de cero.'],
   m:[['Cliente','Fondo Mujer Libre y Productiva'],['Rol','Diseño de presentación'],['Entregables','Plantilla de 11 diapositivas']]},
@@ -504,8 +540,43 @@ const TX=[4,1,2,9,7,11];
 $('hang').innerHTML=S.map(([h,p],i)=>`<div class="card" style="--m:${[46,70,82,78,64,40][i]}px;--d:${2.6+i*.35}s;--a:${1.6+(i%3)*.7}deg"><div class="in"><div class="tx" style="background-image:url(tex/t${TX[i]}.jpg)"></div><div class="bd"><div><h3>${h}</h3><p>${p}</p></div><small>0${i+1}</small></div></div></div>`).join('');
 
 /* logos */
-const LG=[['own','Grisales','Marca personal','#000'],['logos/cedenar.png','CEDENAR','Rediseño de identidad','#fff'],['logos/vallejo.png','Vallejo Hermanos','Ingeniería eléctrica','#004c84'],['logos/moobuz.png','Moobuz','Ropa infantil','#1f3253'],['logos/c70.png','CEDENAR 70 años','Logo conmemorativo','#fff'],['logos/cuidador.png','Cuidado al Cuidador','Escuela de cuidadores · ICN','#fff'],['logos/foro.png','II Foro Transición Energética Justa','Identidad de evento','#f3efe3'],['logos/avicola.png','Avícola de Nariño','Identidad y personaje','#fff'],['logos/pedreros.png','Diego Pedreros Ovalle','Abogado','#fff'],['logos/callejas.png','Juan Callejas','Firma de artista','#000'],['logos/ambar.png','Ambar','Esencias para el hogar','#FAF6EE'],['logos/zarama.png','Fabio Zarama Márquez','Ginecólogo','#fff'],['logos/cmce.png','CMCE','Carlos Mario Casanova E.','#000'],['logos/opalo.png','Opalo','Logotipo','#fff']];
-$('lgrid').innerHTML=LG.map(([src,n,c,b])=>`<figure class="lg"><div class="b" style="--b:${b};${b==='#000'?'border:1px solid #2a2a2c':''}">${src==='own'?'<svg viewBox="0 0 1640 700" aria-label="Logo Grisales" style="color:#fff"><use href="#lg-g"/><use href="#lg-r"/></svg>':`<img src="${src}" alt="Logo ${n}" loading="lazy">`}</div><figcaption><b>${n}</b>${c}</figcaption></figure>`).join('');
+const LG=[['own','Grisales','Marca personal','#000'],['logos/cedenar.png','CEDENAR','Rediseño de identidad','#fff'],['logos/vallejo.png','Vallejo Hermanos','Ajuste de logotipo','#004c84'],['logos/moobuz.png','Moobuz','Ropa infantil','#1f3253'],['logos/c70.png','CEDENAR 70 años','Logo conmemorativo','#fff'],['logos/cuidador.png','Cuidado al Cuidador','Escuela de cuidadores · ICN','#fff'],['logos/foro.png','II Foro Transición Energética Justa','Identidad de evento','#f3efe3'],['logos/avicola.png','Avícola de Nariño','Identidad y personaje','#fff'],['logos/pedreros.png','Diego Pedreros Ovalle','Abogado','#fff'],['logos/callejas.png','Juan Callejas','Firma de artista','#000'],['logos/ambar.png','Ambar','Esencias para el hogar','#FAF6EE'],['logos/zarama.png','Fabio Zarama Márquez','Ajuste de vectores','#fff'],['logos/cmce.png','CMCE','Carlos Mario Casanova E.','#000'],['logos/opalo.png','Opalo','Logotipo','#fff']];
+const LX={
+'Grisales':['Mi marca personal. La G nace de dos lunas, una llena y otra menguante, y «risales» se escribe a mano, como una firma.',null,[]],
+'CEDENAR':['Rediseño completo: un logotipo tipográfico en minúscula, en azul y amarillo, que reemplazó el antiguo óvalo con rayo y hoy vive en la fachada, los vehículos, la dotación y las redes.','cedenar',['cedenar-05','cedenar-09','cedenar-10','cedenar-11']],
+'Vallejo Hermanos':['No es una creación desde cero: ajusté el logotipo existente y construí a su alrededor la identidad visual de la empresa, para que el equipo la maneje por su cuenta.','vallejo',['vallejo-01','vallejo-02','vallejo-03']],
+'Moobuz':['Logotipo con la tipografía Soft Cantle y un símbolo redondeado que forma una luna, para una marca de ropa infantil suave y cómoda.','moobuz',['moobuz-02','moobuz-05','moobuz-08']],
+'CEDENAR 70 años':['Logo conmemorativo de los 70 años de CEDENAR: el 7 y el 0 se funden en una sola ola de energía, con el lema «Conectando Región».','cedenar-70',['cedenar-70-04','cedenar-70-06','cedenar-70-10']],
+'Cuidado al Cuidador':['Identidad de la Escuela de Cuidadores «Cuidando al cuidador» del Instituto Cancerológico de Nariño.','icn',[]],
+'II Foro Transición Energética Justa':['Identidad del II Foro de Transición Energética Justa en Nariño: un tucán andino, hojas y energía solar en verdes, crema y dorado.','foro',['foro-03','foro-06','foro-13']],
+'Avícola de Nariño':['Un gallo que camina con sombrero, en formas planas y colores cálidos, con el sol y el campo de Nariño detrás.','avicola',['avicola-02','avicola-03','avicola-07']],
+'Diego Pedreros Ovalle':['Monograma con las iniciales D y P dentro de una balanza, coronado por su lema, para un abogado especialista en propiedad intelectual.','pedreros',['pedreros-01']],
+'Juan Callejas':['La firma del pintor convertida en logotipo para su marca personal y su catálogo.','callejas',['callejas-01','callejas-12']],
+'Ambar':['Caligrafía de trazos largos con una cinta naranja que lleva el lema, para una marca de esencias para el hogar.','ambar',['ambar-05','ambar-06']],
+'Fabio Zarama Márquez':['El logotipo ya existía: ajusté sus vectores y unifiqué tipografías, fotografía y gráfica para que todo su portafolio hable con la misma identidad.','zarama',['zarama-01','zarama-03']],
+'CMCE':['Emblema dorado con un ave de alas abiertas sobre negro, para la marca de Carlos Mario Casanova E.',null,[]],
+'Opalo':['Logotipo tipográfico en tono cobre, en el que la O se enrolla en espiral.',null,[]]};
+const LIGHT=new Set(['own','logos/vallejo.png','logos/callejas.png']);
+const lgImg=(src,n,f='')=>src==='own'?(c=>`<svg viewBox="0 0 1640 700" aria-label="Logo ${n}" style="color:${c};fill:${c}"><use href="#lg-g"/><use href="#lg-r"/></svg>`)(f.includes('brightness(0)')&&!f.includes('invert')?'#000':'#fff'):`<img src="${src}" alt="Logo ${n}" loading="lazy" style="filter:${f||'none'}">`;
+$('lgrid').innerHTML=LG.map(([src,n,c,b],i)=>`<figure class="lg" role="button" tabindex="0" data-lg="${i}" aria-label="Ver detalle del logo ${n}"><div class="b" style="--b:${b};${b==='#000'?'border:1px solid #2a2a2c':''}">${lgImg(src,n)}</div><figcaption><b>${n}</b>${c}</figcaption></figure>`).join('');
+const LM=$('lm');
+function openLogo(i){const [src,n,c,b]=LG[i];const [d,cs,ap]=LX[n]||['',null,[]];const light=LIGHT.has(src);
+ const ver=[[b,'',`Color`],...(light?[]:[['#ffffff','','Sobre blanco']]),['#f2f2f2','brightness(0)','Negro'],['#111','brightness(0) invert(1)','Blanco']];
+ $('lmb').innerHTML=`<div class="k">${c}</div><h3>${n}</h3><p class="ld">${d}</p>
+ <div class="lhero" style="background:${b}">${lgImg(src,n)}</div>
+ <h4>Versiones</h4><div class="lver">${ver.map(([bg,f,t])=>`<figure><div style="background:${bg}">${lgImg(src,n,f)}</div><figcaption>${t}</figcaption></figure>`).join('')}</div>
+ <h4>Aplicaciones</h4><div class="lapp">
+  <figure><div class="mk-card"><div class="c1" style="background:${b}">${lgImg(src,n)}</div><div class="c2">${lgImg(src,n,'brightness(0)')}<span>${n}</span></div></div><figcaption>Tarjeta de presentación</figcaption></figure>
+  <figure><div class="mk-av"><div class="av" style="background:${b}">${lgImg(src,n)}</div><div class="avt"><b>${n}</b><i></i><i></i></div></div><figcaption>Perfil en redes sociales</figcaption></figure>
+  ${ap.map(f=>`<figure><div class="ph"><img src="img/${f}.jpg" alt="Aplicación de ${n}" loading="lazy"></div><figcaption>Aplicación real</figcaption></figure>`).join('')}
+ </div>${cs?`<p style="margin-top:34px"><button class="pill solid" type="button" data-id="${cs}">Ver el caso completo →</button></p>`:''}`;
+ LM.classList.add('on');document.body.style.overflow='hidden';LM.scrollTop=0;$('lmx').focus()}
+const closeLogo=()=>{LM.classList.remove('on');document.body.style.overflow=''};
+$('lgrid').addEventListener('click',e=>{const f=e.target.closest('[data-lg]');if(f)openLogo(+f.dataset.lg)});
+$('lgrid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.lg){e.preventDefault();openLogo(+e.target.dataset.lg)}});
+$('lmx').addEventListener('click',closeLogo);
+LM.addEventListener('click',e=>{if(e.target===LM)closeLogo();if(e.target.closest('[data-id]'))closeLogo()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&LM.classList.contains('on'))closeLogo()});
 
 /* lightbox */
 const LB=$('lb');
